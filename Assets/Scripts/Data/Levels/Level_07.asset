@@ -36,3 +36,6 @@ MonoBehaviour:
   - {x: 2, y: 2}
   - {x: 2, y: 3}
   - {x: 4, y: 3}
+  threeStarMoves: 7
+  twoStarMoves: 10
+

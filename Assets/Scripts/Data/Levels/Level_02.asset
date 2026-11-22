@@ -28,3 +28,6 @@ MonoBehaviour:
   - {x: 0, y: 0}
   wallPositions:
   - {x: 0, y: 4}
+  threeStarMoves: 9
+  twoStarMoves: 13
+

@@ -27,17 +27,99 @@ public class WinScreenController : MonoBehaviour
     [Tooltip("TextMeshPro text element showing the final move count")]
     public TextMeshProUGUI moveCountText;
 
+    [Tooltip("TextMeshPro text element showing the achievement title (e.g. 'PERFECT!', 'GREAT!')")]
+    public TextMeshProUGUI ratingText;
+
+    [Header("Manual Star Configuration")]
+    [Tooltip("The 3 star Image components in order: Left, Center, Right")]
+    public Image[] starImages;
+
+    [Tooltip("Sprite used for an earned star (drag your custom filled star sprite here)")]
+    public Sprite filledStarSprite;
+
+    [Tooltip("Sprite used for an unearned star (drag your custom empty/gray star sprite here)")]
+    public Sprite emptyStarSprite;
+
+    [Tooltip("Check to let script swap between filled and empty sprites")]
+    public bool swapSprites = true;
+
+    [Tooltip("Color tint applied to earned stars")]
+    public Color earnedStarColor = Color.white;
+
+    [Tooltip("Color tint applied to unearned stars")]
+    public Color emptyStarColor = new Color(0.4f, 0.45f, 0.55f, 0.5f);
+
+    [Tooltip("Check to let script apply earnedStarColor and emptyStarColor")]
+    public bool applyColors = true;
+
     /// <summary>
-    /// Activates the Win Screen and displays the final score.
+    /// Activates the Win Screen and displays the stars earned and final move count.
     /// Called by GameManager when all blocks reach their targets.
     /// </summary>
-    public void Show(int finalMoveCount)
+    public void Show(int finalMoveCount, int starsEarned = 3)
     {
         gameObject.SetActive(true);
 
         if (moveCountText != null)
         {
             moveCountText.text = $"Completed in {finalMoveCount} moves!";
+        }
+
+        UpdateStars(starsEarned);
+    }
+
+    /// <summary>
+    /// Overload for compatibility if called with only move count.
+    /// </summary>
+    public void Show(int finalMoveCount)
+    {
+        Show(finalMoveCount, 3);
+    }
+
+    /// <summary>
+    /// Updates the star images and rating text based on stars earned (1-3).
+    /// </summary>
+    public void UpdateStars(int stars)
+    {
+        stars = Mathf.Clamp(stars, 1, 3);
+
+        if (starImages != null)
+        {
+            for (int i = 0; i < starImages.Length; i++)
+            {
+                if (starImages[i] == null) continue;
+
+                bool isEarned = i < stars;
+
+                // 1. Manually configured sprite swap
+                if (swapSprites)
+                {
+                    if (isEarned && filledStarSprite != null)
+                    {
+                        starImages[i].sprite = filledStarSprite;
+                    }
+                    else if (!isEarned && emptyStarSprite != null)
+                    {
+                        starImages[i].sprite = emptyStarSprite;
+                    }
+                }
+
+                // 2. Manually configured color tint
+                if (applyColors)
+                {
+                    starImages[i].color = isEarned ? earnedStarColor : emptyStarColor;
+                }
+            }
+        }
+
+        if (ratingText != null)
+        {
+            ratingText.text = stars switch
+            {
+                3 => "PERFECT!",
+                2 => "GREAT!",
+                _ => "CLEARED!"
+            };
         }
     }
 

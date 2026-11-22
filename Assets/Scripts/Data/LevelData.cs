@@ -47,4 +47,33 @@ public class LevelData : ScriptableObject
     [Header("Interior Walls")]
     [Tooltip("Grid positions of walls INSIDE the arena (boundary walls are auto-generated)")]
     public Vector2Int[] wallPositions;
+
+    [Header("Star Thresholds (Move Limits)")]
+    [Tooltip("Maximum movements to earn 3 stars (minimum/optimal solution)")]
+    public int threeStarMoves = 9;
+
+    [Tooltip("Maximum movements to earn 2 stars (average solution)")]
+    public int twoStarMoves = 13;
+
+    [Header("Hint Settings")]
+    [Tooltip("Custom extra moves before the lightbulb hint button appears for this level (e.g., 20). If set to 0, GameManager's global default is used.")]
+    public int customHintExtraMoves = 0;
+
+    /// <summary>
+    /// Calculates the number of stars earned (1, 2, or 3) for a given move count.
+    /// - Moves <= threeStarMoves -> 3 Stars (minimum movements / optimal)
+    /// - Moves <= twoStarMoves   -> 2 Stars (average movements)
+    /// - Moves > twoStarMoves    -> 1 Star  (cleared)
+    /// </summary>
+    public int CalculateStars(int moves)
+    {
+        int minMoves = threeStarMoves > 0 ? threeStarMoves : 9;
+        int avgMoves = twoStarMoves > minMoves ? twoStarMoves : minMoves + 4;
+
+        if (moves <= minMoves)
+            return 3;
+        if (moves <= avgMoves)
+            return 2;
+        return 1;
+    }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Adapts the orthographic camera so the puzzle grid is always fully visible
@@ -13,6 +14,7 @@ using UnityEngine;
 /// 
 /// Attach to the Main Camera. Set Projection to Orthographic.
 /// </summary>
+[ExecuteAlways]
 public class CameraScaler : MonoBehaviour
 {
     [Header("Reference Resolution (Portrait)")]
@@ -30,12 +32,25 @@ public class CameraScaler : MonoBehaviour
              "0.75 = iPad (3:4). Screens wider than this get black bars on the sides.")]
     public float maxAspectBeforePillarbox = 0.85f;
 
+    [Header("Gradient Background")]
+    [Tooltip("Enable procedural 2-color gradient background behind gameplay.")]
+    public bool useGradientBackground = true;
+
+    [Tooltip("Top color of the gradient background.")]
+    public Color gradientTopColor = new Color(0.14f, 0.20f, 0.31f, 1f);
+
+    [Tooltip("Bottom color of the gradient background.")]
+    public Color gradientBottomColor = new Color(0.05f, 0.08f, 0.13f, 1f);
+
     [Header("Background & Border Matching")]
     [Tooltip("Optional background sprite renderer to scale and match camera bounds. Automatically finds 'Background' if unassigned.")]
     public SpriteRenderer backgroundRenderer;
 
-    [Tooltip("Color applied to the camera background and outer border margin.")]
-    public Color borderColor = new Color(0.37f, 0.79f, 0.93f, 1f);
+    [Tooltip("If true, CameraScaler will force the camera background color to borderColor. Set false to use your own camera color or Canvas Backdrop gradient.")]
+    public bool overrideCameraColor = false;
+
+    [Tooltip("Color applied to the camera background and outer border margin if overrideCameraColor is true.")]
+    public Color borderColor = new Color(0.1f, 0.12f, 0.18f, 1f);
 
     private Camera cam;
     private float lastAspect;
@@ -52,20 +67,23 @@ public class CameraScaler : MonoBehaviour
             }
         }
 
-#if UNITY_EDITOR
-        if (backgroundRenderer != null)
-        {
-            Sprite grad = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Images/BackgroundGradient.png");
-            if (grad != null)
-            {
-                backgroundRenderer.sprite = grad;
-                backgroundRenderer.color = Color.white;
-            }
-        }
-#endif
-
         AdjustCamera();
+        ApplyGradientSettings();
     }
+
+    void OnEnable()
+    {
+        AdjustCamera();
+        ApplyGradientSettings();
+    }
+
+#if UNITY_EDITOR
+    void OnValidate()
+    {
+        AdjustCamera();
+        ApplyGradientSettings();
+    }
+#endif
 
     void Update()
     {
@@ -80,10 +98,12 @@ public class CameraScaler : MonoBehaviour
     void AdjustCamera()
     {
         if (cam == null) cam = GetComponent<Camera>();
-        if (cam != null)
+        if (cam != null && overrideCameraColor)
         {
             cam.backgroundColor = borderColor;
         }
+
+        ApplyGradientSettings();
 
         float referenceAspect = referenceWidth / referenceHeight; // 0.5625 for 9:16
         float currentAspect = (float)Screen.width / Screen.height;
@@ -135,5 +155,76 @@ public class CameraScaler : MonoBehaviour
                 backgroundRenderer.transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);
             }
         }
+    }
+
+    /// <summary>
+    /// Configures the procedural gradient background on BGCanvas directly from the camera settings.
+    /// Guarantees that Backdrop is at Z = 0, stretched full-screen, and rendered behind gameplay (-10).
+    /// </summary>
+    public void ApplyGradientSettings()
+    {
+        if (!useGradientBackground) return;
+
+        GameObject bgCanvasObj = GameObject.Find("BGCanvas");
+        if (bgCanvasObj == null)
+        {
+            bgCanvasObj = new GameObject("BGCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        }
+
+        if (!bgCanvasObj.activeSelf)
+        {
+            bgCanvasObj.SetActive(true);
+        }
+
+        Canvas bgCanvas = bgCanvasObj.GetComponent<Canvas>();
+        if (bgCanvas == null) bgCanvas = bgCanvasObj.AddComponent<Canvas>();
+        bgCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+        bgCanvas.worldCamera = cam != null ? cam : GetComponent<Camera>();
+        bgCanvas.planeDistance = 100f;
+        bgCanvas.sortingOrder = -10;
+
+        CanvasScaler cs = bgCanvasObj.GetComponent<CanvasScaler>();
+        if (cs == null) cs = bgCanvasObj.AddComponent<CanvasScaler>();
+        cs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        cs.referenceResolution = new Vector2(1080f, 1920f);
+        cs.matchWidthOrHeight = 0.5f;
+
+        Transform backdropTr = bgCanvasObj.transform.Find("Backdrop");
+        GameObject backdropObj;
+        if (backdropTr == null)
+        {
+            backdropObj = new GameObject("Backdrop", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(UIGradient));
+            backdropObj.transform.SetParent(bgCanvasObj.transform, false);
+        }
+        else
+        {
+            backdropObj = backdropTr.gameObject;
+        }
+
+        if (!backdropObj.activeSelf)
+        {
+            backdropObj.SetActive(true);
+        }
+
+        RectTransform brt = backdropObj.GetComponent<RectTransform>();
+        if (brt != null)
+        {
+            brt.anchorMin = Vector2.zero;
+            brt.anchorMax = Vector2.one;
+            brt.anchoredPosition = Vector2.zero;
+            brt.sizeDelta = Vector2.zero;
+            brt.localPosition = Vector3.zero;
+            brt.localScale = Vector3.one;
+        }
+
+        Image img = backdropObj.GetComponent<Image>();
+        if (img == null) img = backdropObj.AddComponent<Image>();
+        img.color = Color.white;
+        img.raycastTarget = false;
+
+        UIGradient grad = backdropObj.GetComponent<UIGradient>();
+        if (grad == null) grad = backdropObj.AddComponent<UIGradient>();
+        grad.ColorTop = gradientTopColor;
+        grad.ColorBottom = gradientBottomColor;
     }
 }

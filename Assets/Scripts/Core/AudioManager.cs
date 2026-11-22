@@ -78,6 +78,27 @@ public class AudioManager : MonoBehaviour
         
         if (bgmSource != null) bgmSource.volume = masterMusicVolume;
         if (sfxSource != null) sfxSource.volume = masterSFXVolume;
+
+        // Load mute state
+        IsMuted = PlayerPrefs.GetInt("IsMuted", 0) == 1;
+        if (bgmSource != null) bgmSource.mute = IsMuted;
+        if (sfxSource != null) sfxSource.mute = IsMuted;
+    }
+
+    public bool IsMuted { get; private set; }
+
+    public void SetMuted(bool muted)
+    {
+        IsMuted = muted;
+        if (bgmSource != null) bgmSource.mute = muted;
+        if (sfxSource != null) sfxSource.mute = muted;
+        PlayerPrefs.SetInt("IsMuted", muted ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
+    public void ToggleMute()
+    {
+        SetMuted(!IsMuted);
     }
 
     public void SetMusicVolume(float volume)

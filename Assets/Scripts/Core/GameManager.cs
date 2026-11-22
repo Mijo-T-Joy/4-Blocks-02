@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -69,6 +70,9 @@ public class GameManager : MonoBehaviour
     [Tooltip("Drag the WinScreenController component here")]
     public WinScreenController winScreenController;
 
+    [Tooltip("Drag the PauseMenuController component here")]
+    public PauseMenuController pauseMenuController;
+
     [Header("Level")]
     [Tooltip("Drag the LevelRegistry asset here")]
     public LevelRegistry levelRegistry;
@@ -84,6 +88,26 @@ public class GameManager : MonoBehaviour
 
     /// <summary>How many moves the player has made this level.</summary>
     private int moveCount;
+
+    [Header("Hint / Assistance Settings")]
+    [Tooltip("Extra moves beyond minimum/3-star moves before the lightbulb hint button appears in the HUD. (e.g. 25 means minimum moves + 25)")]
+    [SerializeField] private int hintThresholdExtraMoves = 25;
+
+    public int HintThresholdExtraMoves
+    {
+        get => hintThresholdExtraMoves;
+        set => hintThresholdExtraMoves = value;
+    }
+
+    [Header("Win Presentation")]
+    [Tooltip("If true, loads the dedicated LevelComplete scene when a level is won. If false, shows the in-game winScreenController panel.")]
+    [SerializeField] private bool useLevelCompleteScene = true;
+
+    [Tooltip("Delay in seconds after winning before transitioning to the LevelComplete scene (e.g. 0.15s for snappy feel, 0 for instant).")]
+    [SerializeField] private float winSceneTransitionDelay = 0.15f;
+
+    /// <summary>Tracks whether the player requested hint assistance during this attempt.</summary>
+    private bool usedHint = false;
 
     /// <summary>
     /// Undo stack — each entry is a snapshot of all 4 block grid positions.
@@ -119,6 +143,11 @@ public class GameManager : MonoBehaviour
 
     void OnEnable()
     {
+        if (inputActions == null)
+        {
+            inputActions = new PlayerInputActions();
+        }
+
         inputActions.Player.Enable();
 
         // Subscribe to input actions
@@ -136,16 +165,21 @@ public class GameManager : MonoBehaviour
 
     void OnDisable()
     {
-        inputActions.Player.Move.performed -= OnMoveInput;
-        inputActions.Player.Undo.performed -= OnUndoInput;
-        inputActions.Player.Restart.performed -= OnRestartInput;
-
-        inputActions.Player.Disable();
+        if (inputActions != null)
+        {
+            inputActions.Player.Move.performed -= OnMoveInput;
+            inputActions.Player.Undo.performed -= OnUndoInput;
+            inputActions.Player.Restart.performed -= OnRestartInput;
+            inputActions.Player.Disable();
+        }
 
         if (swipeDetector != null)
         {
             swipeDetector.OnSwipe -= OnSwipeInput;
         }
+
+        // Ensure timescale is restored if scene unloads while paused
+        Time.timeScale = 1f;
     }
 
     void Start()
@@ -183,9 +217,11 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void LoadLevel(LevelData levelData)
     {
-        // Reset state
+        // Reset state and timescale
+        Time.timeScale = 1f;
         CurrentState = GameState.Playing;
         moveCount = 0;
+        usedHint = false;
         undoStack.Clear();
         slidingBlockCount = 0;
 
@@ -209,6 +245,7 @@ public class GameManager : MonoBehaviour
         {
             hudController.UpdateMoveCount(moveCount);
             hudController.UpdateLevelName(levelData.levelName);
+            UpdateHintVisibility();
         }
 
         if (winScreenController != null)
@@ -347,6 +384,7 @@ public class GameManager : MonoBehaviour
         {
             moveCount++;
             if (hudController != null) hudController.UpdateMoveCount(moveCount);
+            UpdateHintVisibility();
             CheckWinCondition();
         }
     }
@@ -402,6 +440,7 @@ public class GameManager : MonoBehaviour
             // All blocks have stopped — count the move
             moveCount++;
             if (hudController != null) hudController.UpdateMoveCount(moveCount);
+            UpdateHintVisibility();
 
             // Check if all blocks are on their targets
             CheckWinCondition();
@@ -468,13 +507,51 @@ public class GameManager : MonoBehaviour
             AudioManager.Instance.PlayWinSound();
         }
 
-        // Save progress
-        LevelProgressManager.CompleteLevel(currentLevelIndex);
-
-        if (winScreenController != null)
+        // Calculate 3-star achievement based on movements
+        int starsEarned = 1;
+        if (levelManager != null && levelManager.CurrentLevelData != null)
         {
-            winScreenController.Show(moveCount);
+            starsEarned = levelManager.CurrentLevelData.CalculateStars(moveCount);
         }
+
+        // Using solver hint assistance caps maximum reward to 1 star
+        if (usedHint)
+        {
+            starsEarned = 1;
+        }
+
+        // Save progress, stars, and best moves
+        LevelProgressManager.SaveLevelResult(currentLevelIndex, starsEarned, moveCount);
+
+        // Populate session data for LevelComplete scene
+        LevelProgressManager.LastCompletedLevelIndex = currentLevelIndex;
+        LevelProgressManager.LastEarnedStars = starsEarned;
+        LevelProgressManager.LastMoveCount = moveCount;
+        LevelProgressManager.LastLevelName = (levelManager != null && levelManager.CurrentLevelData != null)
+            ? levelManager.CurrentLevelData.levelName
+            : $"Level {currentLevelIndex + 1}";
+
+        if (useLevelCompleteScene)
+        {
+            StartCoroutine(TransitionToLevelComplete());
+        }
+        else if (winScreenController != null)
+        {
+            winScreenController.Show(moveCount, starsEarned);
+        }
+    }
+
+    private IEnumerator TransitionToLevelComplete()
+    {
+        if (winSceneTransitionDelay > 0f)
+        {
+            yield return new WaitForSeconds(winSceneTransitionDelay);
+        }
+        else
+        {
+            yield return null; // Wait 1 frame so blocks render cleanly at their target destination before scene change
+        }
+        SceneManager.LoadScene("LevelComplete");
     }
 
     // ──────────────────────────────────────────────
@@ -496,6 +573,15 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Reverts the last move made. Callable by UI buttons or keyboard shortcuts.
+    /// </summary>
+    public void Undo()
+    {
+        if (CurrentState != GameState.Playing) return;
+        UndoLastMove();
+    }
+
+    /// <summary>
     /// Restores all blocks to their previous positions (pops from undo stack).
     /// </summary>
     private void UndoLastMove()
@@ -509,12 +595,148 @@ public class GameManager : MonoBehaviour
             blocks[i].TeleportToGrid(snapshot[i], gridSystem);
         }
 
-        moveCount = Mathf.Max(0, moveCount - 1);
+        // Undoing is treated as an action, so we add +1 to moveCount
+        moveCount++;
         if (hudController != null) hudController.UpdateMoveCount(moveCount);
+        UpdateHintVisibility();
+    }
+
+    /// <summary>
+    /// Returns the effective extra moves required before the lightbulb hint appears.
+    /// Priority 1: Per-level override if configured (LevelData.customHintExtraMoves > 0).
+    /// Priority 2: Global setting from LevelRegistry (LevelRegistry.globalHintThresholdExtraMoves > 0).
+    /// Priority 3: Fallback from GameManager inspector field.
+    /// </summary>
+    public int GetEffectiveHintExtraMoves(LevelData data)
+    {
+        // 1. Level-wise configured takes highest priority
+        if (data != null && data.customHintExtraMoves > 0)
+        {
+            return data.customHintExtraMoves;
+        }
+
+        // 2. Global setting from LevelRegistry (picks all levels by default)
+        if (levelRegistry != null && levelRegistry.globalHintThresholdExtraMoves > 0)
+        {
+            return levelRegistry.globalHintThresholdExtraMoves;
+        }
+
+        // 3. Fallback from GameManager inspector field
+        return hintThresholdExtraMoves;
+    }
+
+    /// <summary>
+    /// Updates whether the light bulb hint button should appear on the HUD.
+    /// Appears when player has made minimum movements + configurable extra moves.
+    /// Prioritizes level-wise override first, falling back to global setting.
+    /// </summary>
+    public void UpdateHintVisibility()
+    {
+        if (hudController == null) return;
+
+        int minMoves = 9;
+        int extraMoves = (levelRegistry != null && levelRegistry.globalHintThresholdExtraMoves > 0)
+            ? levelRegistry.globalHintThresholdExtraMoves
+            : hintThresholdExtraMoves;
+
+        if (levelManager != null && levelManager.CurrentLevelData != null)
+        {
+            var data = levelManager.CurrentLevelData;
+            minMoves = data.threeStarMoves > 0 ? data.threeStarMoves : 9;
+            extraMoves = GetEffectiveHintExtraMoves(data);
+        }
+
+        bool shouldShow = moveCount >= (minMoves + extraMoves);
+        hudController.SetHintButtonVisible(shouldShow);
+    }
+
+    /// <summary>
+    /// Executes one step of solver assistance.
+    /// Finds the optimal next move from current block positions and slides blocks one step.
+    /// </summary>
+    public void ExecuteHintStep()
+    {
+        if (CurrentState != GameState.Playing) return;
+        if (slidingBlockCount > 0) return;
+        if (blocks == null || blocks.Length == 0 || gridSystem == null || levelManager == null) return;
+
+        LevelData currentLevel = levelManager.CurrentLevelData;
+        if (currentLevel == null) return;
+
+        Vector2Int[] currentPositions = new Vector2Int[blocks.Length];
+        for (int i = 0; i < blocks.Length; i++)
+        {
+            currentPositions[i] = blocks[i].GridPosition;
+        }
+
+        Vector2Int[] targets = levelManager.GetTargetGridPositions();
+        if (targets == null || targets.Length != 4) return;
+
+        Vector2Int nextDir = PuzzleSolver.GetNextBestMove(
+            currentPositions,
+            targets,
+            gridSystem.Width,
+            gridSystem.Height,
+            gridSystem.WallGrid,
+            currentLevel.requireExactTargetMatch
+        );
+
+        if (nextDir != Vector2Int.zero)
+        {
+            usedHint = true;
+            TrySlideAllBlocks(nextDir);
+        }
     }
 
     // ──────────────────────────────────────────────
-    //  RESTART
+    //  PAUSE & RESUME
+    // ──────────────────────────────────────────────
+
+    /// <summary>
+    /// Pauses the game, freezes timescale, and opens the pause menu.
+    /// </summary>
+    public void PauseGame()
+    {
+        if (CurrentState != GameState.Playing) return;
+
+        CurrentState = GameState.Paused;
+        Time.timeScale = 0f;
+
+        if (pauseMenuController != null)
+        {
+            pauseMenuController.Show();
+        }
+    }
+
+    /// <summary>
+    /// Resumes the game from pause and restores timescale.
+    /// </summary>
+    public void ResumeGame()
+    {
+        if (CurrentState != GameState.Paused) return;
+
+        CurrentState = GameState.Playing;
+        Time.timeScale = 1f;
+
+        if (pauseMenuController != null)
+        {
+            pauseMenuController.Hide();
+        }
+    }
+
+    /// <summary>
+    /// Toggles between paused and playing states.
+    /// </summary>
+    public void TogglePause()
+    {
+        if (CurrentState == GameState.Playing)
+            PauseGame();
+        else if (CurrentState == GameState.Paused)
+            ResumeGame();
+    }
+
+    // ──────────────────────────────────────────────
+    //  RESTART & NAVIGATION
     // ──────────────────────────────────────────────
 
     /// <summary>
@@ -522,6 +744,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void RestartLevel()
     {
+        Time.timeScale = 1f;
         if (levelManager.CurrentLevelData != null)
         {
             // Unsubscribe from old blocks before reloading
@@ -542,6 +765,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void LoadNextLevel()
     {
+        Time.timeScale = 1f;
         if (levelRegistry != null && levelRegistry.levels.Length > 0
             && currentLevelIndex < levelRegistry.levels.Length - 1)
         {
@@ -570,6 +794,16 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void GoToLevelSelect()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("LevelSelect");
+    }
+
+    /// <summary>
+    /// Returns to the Home / Title scene.
+    /// </summary>
+    public void GoToHome()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Home");
     }
 }

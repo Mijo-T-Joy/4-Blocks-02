@@ -116,6 +116,11 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Smooth white cross mark sprite for independent/floating walls (not touching outer grid border)")]
     public Sprite independentWallCrossSprite;
 
+    [Header("Block Movement")]
+    [Tooltip("Speed at which blocks slide across the board (units per second). Default is 15. Higher = faster, lower = slower.")]
+    [Range(5f, 40f)]
+    public float blockSlideSpeed = 15f;
+
     [Header("Acrylic Gem Sprites (Frosted / Monument Valley Style)")]
     public Sprite greenGemSprite;
     public Sprite redGemSprite;
@@ -789,6 +794,16 @@ public class LevelManager : MonoBehaviour
             {
                 if (wall != null) wall.SetActive(showWallBlocks);
             }
+            if (spawnedBlocks != null)
+            {
+                foreach (Block b in spawnedBlocks)
+                {
+                    if (b != null && blockSlideSpeed > 0f)
+                    {
+                        b.slideSpeed = blockSlideSpeed;
+                    }
+                }
+            }
         }
     }
 #endif
@@ -1213,6 +1228,10 @@ public class LevelManager : MonoBehaviour
             // Setup the Block component
             Block block = blockObj.GetComponent<Block>();
             block.BlockIndex = i;
+            if (blockSlideSpeed > 0f)
+            {
+                block.slideSpeed = blockSlideSpeed;
+            }
             
             // Initial snap to ensure it starts exactly on the grid
             block.TeleportToGrid(gridPos, grid);

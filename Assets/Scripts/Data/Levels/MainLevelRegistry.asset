@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c072e8f52295d2449831ab6ab21e0cd, type: 3}
   m_Name: MainLevelRegistry
   m_EditorClassIdentifier: Assembly-CSharp::LevelRegistry
+  globalHintThresholdExtraMoves: 4
   levels:
   - {fileID: 11400000, guid: 1bd67bc8510f7274881d21a62fd83f2b, type: 2}
   - {fileID: 11400000, guid: 1fadb365918375147a7ecb298b6bc73e, type: 2}
@@ -40,3 +41,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7bf99aac1c6e2da4d96e13ef2a629b8e, type: 2}
   - {fileID: 11400000, guid: eaa1c2ee4816a60449212ebe614e3207, type: 2}
   - {fileID: 11400000, guid: 180f263e757160945a2d993c1a5e5511, type: 2}
+  - {fileID: 11400000, guid: 108a35c49f1054745840e4ead82f606d, type: 2}
+  - {fileID: 11400000, guid: 0bc773aad079a124ab1775c78f7e31f4, type: 2}
+  - {fileID: 11400000, guid: 4aac5f1bf155a0847978f8412ad9714e, type: 2}
+  - {fileID: 11400000, guid: 35c4902c15e2fbc47b40cb394253c715, type: 2}
+  - {fileID: 11400000, guid: e09b8e2b3002bb445942cfd715193c23, type: 2}
+  - {fileID: 11400000, guid: b1e482d4cce47be4f87e3f89db74281a, type: 2}
+  - {fileID: 11400000, guid: 1907f366e03613744a7efcb1201fc4ed, type: 2}
+  - {fileID: 11400000, guid: 137daee361e7e87499703748e6d5406e, type: 2}
+  - {fileID: 11400000, guid: b98f437df02327549acc5d700461a44e, type: 2}
+  - {fileID: 11400000, guid: 60cc2463b754472458f2bdf7074de15f, type: 2}
+  - {fileID: 11400000, guid: cddcde102d4027c46882564f024fa614, type: 2}

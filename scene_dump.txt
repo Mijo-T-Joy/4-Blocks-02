@@ -5,72 +5,176 @@
   [C] AudioListener
   [C] CameraScaler
   [C] SwipeDetector
-- Canvas (Pos: (642.00, 1389.00, 0.00))
+- Canvas (Pos: (540.00, 1169.00, 0.00))
   [C] RectTransform
   [C] Canvas
   [C] CanvasScaler
   [C] GraphicRaycaster
-  - HUD_Panel (Pos: (642.00, 1389.00, 0.00))
+  - HUD_Panel (Pos: (540.00, 1169.00, 0.00))
     [C] RectTransform
     [C] CanvasRenderer
     [C] Image
     [C] HUDController
-    - MovesText (Pos: (297.22, 2564.00, 0.00))
+    - MovesText (Pos: (186.86, 2032.36, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - LevelNameText (Pos: (986.78, 2564.00, 0.00))
+    - LevelNameText (Pos: (893.14, 2032.36, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-  - WinScreen_Panel (Pos: (642.00, 1389.00, 0.00))
+    - HUD_PauseButton (Pos: (71.84, 2240.58, 0.00))
+      [C] RectTransform
+      [C] CanvasRenderer
+      [C] Image
+      [C] Button
+    - HUD_ActionBar (Pos: (540.00, 85.24, 0.00))
+      [C] RectTransform
+      [C] HorizontalLayoutGroup
+      - UndoButton (Pos: (211.22, 85.24, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+        [C] Button
+        - undo (Pos: (211.22, 85.24, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+      - HintButton (Pos: (540.00, 152.21, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+        [C] Button
+        - undo (Pos: (540.00, 152.21, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+      - RestartButton (Pos: (211.22, 85.24, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+        [C] Button
+        - restart (Pos: (211.22, 85.24, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+  - WinScreen_Panel (Pos: (540.00, 1169.00, 0.00))
     [C] RectTransform
     [C] CanvasRenderer
     [C] Image
     [C] WinScreenController
-    - TitleText (Pos: (642.00, 1626.78, 0.00))
+    - TitleText (Pos: (540.00, 1656.08, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - FinalMovesText (Pos: (642.00, 2295.31, 0.00))
+    - FinalMovesText (Pos: (540.00, 1843.61, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - ButtonGrid (Pos: (642.00, 1448.44, 0.00))
+    - ButtonGrid (Pos: (540.00, 1075.24, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] RawImage
       [C] GridLayoutGroup
-      - RestartButton (Pos: (118.89, 237.78, 0.00))
+      - RestartButton (Pos: (657.56, 339.60, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (118.89, 237.78, 0.00))
+        - Text (TMP) (Pos: (657.56, 339.60, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-      - NextButton (Pos: (118.89, 237.78, 0.00))
+      - NextButton (Pos: (657.56, 137.37, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (118.89, 237.78, 0.00))
+        - Text (TMP) (Pos: (657.56, 137.37, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-      - LevelSelect (Pos: (118.89, 237.78, 0.00))
+      - LevelSelect (Pos: (657.56, -64.86, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (118.89, 237.78, 0.00))
+        - Text (TMP) (Pos: (657.56, -64.86, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-- Background (Pos: (0.00, 0.00, 0.00))
-  [C] Transform
-  [C] SpriteRenderer
+    - WinScreen_Stars (Pos: (540.00, 1412.54, 0.00))
+      [C] RectTransform
+      [C] HorizontalLayoutGroup
+      - Star_1 (Pos: (249.56, 1412.54, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+      - Star_2 (Pos: (540.00, 1412.54, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+      - Star_3 (Pos: (830.44, 1412.54, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] Image
+    - WinScreen_RatingText (Pos: (540.00, 1214.06, 0.00))
+      [C] RectTransform
+      [C] CanvasRenderer
+      [C] TextMeshProUGUI
+  - PauseMenu_Panel (Pos: (540.00, 1169.00, 0.00))
+    [C] RectTransform
+    [C] CanvasRenderer
+    [C] Image
+    [C] PauseMenuController
+    - ModalCard (Pos: (540.00, 1169.00, 0.00))
+      [C] RectTransform
+      [C] CanvasRenderer
+      [C] Image
+      [C] UIGradient
+      - Title (Pos: (540.00, 1570.84, 0.00))
+        [C] RectTransform
+        [C] CanvasRenderer
+        [C] TextMeshProUGUI
+      - Buttons (Pos: (540.00, 1120.29, 0.00))
+        [C] RectTransform
+        [C] VerticalLayoutGroup
+        - ResumeBtn (Pos: (540.00, 1324.87, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+          [C] Button
+          - Text (Pos: (540.00, 1324.87, 0.00))
+            [C] RectTransform
+            [C] CanvasRenderer
+            [C] TextMeshProUGUI
+        - RestartBtn (Pos: (540.00, 1188.48, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+          [C] Button
+          - Text (Pos: (540.00, 1188.48, 0.00))
+            [C] RectTransform
+            [C] CanvasRenderer
+            [C] TextMeshProUGUI
+        - LevelSelectBtn (Pos: (540.00, 1052.10, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+          [C] Button
+          - Text (Pos: (540.00, 1052.10, 0.00))
+            [C] RectTransform
+            [C] CanvasRenderer
+            [C] TextMeshProUGUI
+        - HomeBtn (Pos: (540.00, 915.72, 0.00))
+          [C] RectTransform
+          [C] CanvasRenderer
+          [C] Image
+          [C] Button
+          - Text (Pos: (540.00, 915.72, 0.00))
+            [C] RectTransform
+            [C] CanvasRenderer
+            [C] TextMeshProUGUI
 - EventSystem (Pos: (0.00, 0.00, 0.00))
   [C] Transform
   [C] EventSystem
@@ -93,16 +197,25 @@
     - GlassPlate (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
+    - GridCell_0_0 (Pos: (-2.50, -2.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - GridCell_1_0 (Pos: (-1.50, -2.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
     - GridCell_2_0 (Pos: (-0.50, -2.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - GridCell_3_0 (Pos: (0.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - GridCell_4_0 (Pos: (1.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_5_0 (Pos: (2.50, -2.50, 0.00))
+    - GridCell_5_0 (Pos: (2.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_0_1 (Pos: (-2.50, -1.50, 0.00))
+    - TargetCellFrame_0_1 (Pos: (-2.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - GridCell_1_1 (Pos: (-1.50, -1.50, 0.00))
@@ -112,6 +225,9 @@
       [C] Transform
       [C] SpriteRenderer
     - GridCell_3_1 (Pos: (0.50, -1.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - GridCell_4_1 (Pos: (1.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - GridCell_5_1 (Pos: (2.50, -1.50, 0.00))
@@ -129,28 +245,25 @@
     - GridCell_3_2 (Pos: (0.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_5_2 (Pos: (2.50, -0.50, 0.00))
+    - GridCell_5_2 (Pos: (2.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_0_3 (Pos: (-2.50, 0.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - GridCell_1_3 (Pos: (-1.50, 0.50, 0.00))
+    - TargetCellFrame_1_3 (Pos: (-1.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - GridCell_2_3 (Pos: (-0.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+    - GridCell_3_3 (Pos: (0.50, 0.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
     - GridCell_4_3 (Pos: (1.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_5_3 (Pos: (2.50, 0.50, 0.00))
+    - GridCell_5_3 (Pos: (2.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_0_4 (Pos: (-2.50, 1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - GridCell_1_4 (Pos: (-1.50, 1.50, 0.00))
+    - TargetCellFrame_1_4 (Pos: (-1.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - GridCell_2_4 (Pos: (-0.50, 1.50, 0.00))
@@ -162,6 +275,12 @@
     - GridCell_4_4 (Pos: (1.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+    - GridCell_5_4 (Pos: (2.50, 1.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - TargetCellFrame_1_5 (Pos: (-1.50, 2.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
     - GridCell_2_5 (Pos: (-0.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
@@ -171,13 +290,7 @@
     - GridCell_4_5 (Pos: (1.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_5_5 (Pos: (2.50, 2.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - WallCross_4_1 (Pos: (1.50, -1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - WallCross_3_3 (Pos: (0.50, 0.50, 0.00))
+    - GridCell_5_5 (Pos: (2.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - WallCross_4_2 (Pos: (1.50, -0.50, 0.00))
@@ -186,18 +299,11 @@
     - PlayableAreaBorder (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_0_0 (Pos: (-2.50, -2.50, 0.00))
+  - Wall_0_4 (Pos: (-2.50, 1.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] BoxCollider2D
-    - Shadow (Pos: (-2.42, -2.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_1_5 (Pos: (-1.50, 2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (-1.42, 2.41, 0.00))
+    - Shadow (Pos: (-2.42, 1.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
   - Wall_0_5 (Pos: (-2.50, 2.50, 0.00))
@@ -207,39 +313,11 @@
     - Shadow (Pos: (-2.42, 2.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_5_4 (Pos: (2.50, 1.50, 0.00))
+  - Wall_0_3 (Pos: (-2.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] BoxCollider2D
-    - Shadow (Pos: (2.58, 1.41, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_1_0 (Pos: (-1.50, -2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (-1.42, -2.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_3_0 (Pos: (0.50, -2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (0.58, -2.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_4_1 (Pos: (1.50, -1.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (1.58, -1.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_3_3 (Pos: (0.50, 0.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (0.58, 0.41, 0.00))
+    - Shadow (Pos: (-2.42, 0.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
   - Wall_4_2 (Pos: (1.50, -0.50, 0.00))
@@ -249,56 +327,61 @@
     - Shadow (Pos: (1.58, -0.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_01 (Pos: (-1.50, -0.50, 0.00))
+  - Block_01 (Pos: (-0.50, 2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-1.42, -0.59, 0.00))
+    - Shadow (Pos: (-0.42, 2.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_02 (Pos: (-0.50, -0.50, 0.00))
+  - Block_02 (Pos: (0.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-0.42, -0.59, 0.00))
+    - Shadow (Pos: (0.58, 0.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_03 (Pos: (-1.50, 0.50, 0.00))
+  - Block_03 (Pos: (-1.50, -2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-1.42, 0.41, 0.00))
+    - Shadow (Pos: (-1.42, -2.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_04 (Pos: (-0.50, 0.50, 0.00))
+  - Block_04 (Pos: (1.50, -1.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-0.42, 0.41, 0.00))
+    - Shadow (Pos: (1.58, -1.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Target_01 (Pos: (2.50, 0.50, 0.00))
+  - Target_01 (Pos: (-2.50, -1.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_02 (Pos: (2.50, -2.50, 0.00))
+  - Target_02 (Pos: (-1.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_03 (Pos: (2.50, -0.50, 0.00))
+  - Target_03 (Pos: (-1.50, 2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_04 (Pos: (2.50, 2.50, 0.00))
+  - Target_04 (Pos: (-1.50, 1.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-- BGCanvas (Pos: (0.00, 0.00, 0.00))
+- BGCanvas (Pos: (0.00, 0.00, 90.00))
   [C] RectTransform
   [C] Canvas
   [C] CanvasScaler
   [C] GraphicRaycaster
+  - Backdrop (Pos: (0.00, 0.00, 90.00))
+    [C] RectTransform
+    [C] CanvasRenderer
+    [C] Image
+    [C] UIGradient

@@ -36,6 +36,10 @@ public class GridSystem : MonoBehaviour
     // Indexed as [x, y] where (0,0) is bottom-left
     private bool[,] wallGrid;
 
+    public int Width => gridWidth;
+    public int Height => gridHeight;
+    public bool[,] WallGrid => wallGrid;
+
     /// <summary>
     /// Initializes the grid from a LevelData asset.
     /// Called by LevelManager when loading a level.

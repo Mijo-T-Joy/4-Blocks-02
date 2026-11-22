@@ -30,7 +30,7 @@ All 4 blocks must be on target positions simultaneously.
 ## Undo System
 - Before each move, a snapshot of all block positions (`Vector2Int[]`) is pushed to a stack
 - Undo pops the last snapshot and teleports all blocks back
-- Move count decrements on undo
+- Move count increments by 1 on undo (`moveCount++`) — undoing counts as an action/move
 - Cannot undo while blocks are sliding
 
 ## Game States
