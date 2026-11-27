@@ -265,7 +265,185 @@ public static class SceneSetupUtility
             Object.DestroyImmediate(freePlayObj);
         }
 
-        // 3️⃣ Perfect ScrollRect and LevelGrid layout
+        // 3️⃣ Reposition TitleText to make space for Mode Tabs
+        var titleObj = GameObject.Find("TitleText");
+        if (titleObj != null)
+        {
+            var tRt = titleObj.GetComponent<RectTransform>();
+            if (tRt != null)
+            {
+                tRt.anchorMin = new Vector2(0.5f, 1f);
+                tRt.anchorMax = new Vector2(0.5f, 1f);
+                tRt.pivot = new Vector2(0.5f, 0.5f);
+                tRt.anchoredPosition = new Vector2(0f, -175f);
+                tRt.sizeDelta = new Vector2(650f, 80f);
+            }
+            var tTmp = titleObj.GetComponent<TextMeshProUGUI>();
+            if (tTmp != null)
+            {
+                tTmp.fontSize = 54f;
+                if (fontAsset != null) tTmp.font = fontAsset;
+            }
+        }
+
+        // 4️⃣ Create or configure TabBar (No Color Match vs Color Match)
+        var tabBarObj = GameObject.Find("TabBar");
+        if (tabBarObj == null)
+        {
+            tabBarObj = new GameObject("TabBar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(HorizontalLayoutGroup));
+            tabBarObj.transform.SetParent(canvas.transform, false);
+            Debug.Log("[LevelSelect] Created TabBar container.");
+        }
+        tabBarObj.layer = 5;
+
+        var tbRt = tabBarObj.GetComponent<RectTransform>();
+        tbRt.anchorMin = new Vector2(0.5f, 1f);
+        tbRt.anchorMax = new Vector2(0.5f, 1f);
+        tbRt.pivot = new Vector2(0.5f, 0.5f);
+        tbRt.anchoredPosition = new Vector2(0f, -270f);
+        tbRt.sizeDelta = new Vector2(800f, 84f);
+
+        var tbImg = tabBarObj.GetComponent<Image>();
+        if (buttonSprite != null)
+        {
+            tbImg.sprite = buttonSprite;
+            tbImg.type = Image.Type.Sliced;
+        }
+        tbImg.color = new Color(0.12f, 0.17f, 0.24f, 0.85f);
+
+        var hlg = tabBarObj.GetComponent<HorizontalLayoutGroup>();
+        hlg.padding = new RectOffset(6, 6, 6, 6);
+        hlg.spacing = 10f;
+        hlg.childAlignment = TextAnchor.MiddleCenter;
+        hlg.childControlWidth = true;
+        hlg.childControlHeight = true;
+        hlg.childForceExpandWidth = true;
+        hlg.childForceExpandHeight = true;
+
+        // Tab 1: No Color Match
+        var tab1Tr = tabBarObj.transform.Find("TabButton_NoMatch");
+        GameObject tab1Obj = tab1Tr != null ? tab1Tr.gameObject : null;
+        if (tab1Obj == null)
+        {
+            tab1Obj = new GameObject("TabButton_NoMatch", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+            tab1Obj.transform.SetParent(tabBarObj.transform, false);
+        }
+        tab1Obj.layer = 5;
+        var t1Rt = tab1Obj.GetComponent<RectTransform>();
+        t1Rt.sizeDelta = new Vector2(380f, 72f);
+        var le1 = tab1Obj.GetComponent<LayoutElement>();
+        if (le1 == null) le1 = tab1Obj.AddComponent<LayoutElement>();
+        le1.minWidth = 100f;
+        le1.preferredWidth = 380f;
+        le1.preferredHeight = 72f;
+        le1.flexibleWidth = 1f;
+        le1.flexibleHeight = 1f;
+
+        var tab1Img = tab1Obj.GetComponent<Image>();
+        if (buttonSprite != null)
+        {
+            tab1Img.sprite = buttonSprite;
+            tab1Img.type = Image.Type.Sliced;
+        }
+        tab1Img.color = new Color(0.22f, 0.58f, 0.98f, 1f);
+        var tab1Btn = tab1Obj.GetComponent<Button>();
+        tab1Btn.targetGraphic = tab1Img;
+
+        var tab1LabelTr = tab1Obj.transform.Find("Label");
+        GameObject tab1LabelObj = tab1LabelTr != null ? tab1LabelTr.gameObject : null;
+        if (tab1LabelObj == null)
+        {
+            tab1LabelObj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tab1LabelObj.transform.SetParent(tab1Obj.transform, false);
+        }
+        tab1LabelObj.layer = 5;
+        var tab1LabelRt = tab1LabelObj.GetComponent<RectTransform>();
+        tab1LabelRt.anchorMin = Vector2.zero;
+        tab1LabelRt.anchorMax = Vector2.one;
+        tab1LabelRt.offsetMin = Vector2.zero;
+        tab1LabelRt.offsetMax = Vector2.zero;
+        tab1LabelRt.pivot = new Vector2(0.5f, 0.5f);
+        tab1LabelRt.anchoredPosition = Vector2.zero;
+        tab1LabelRt.sizeDelta = Vector2.zero;
+        var tab1Tmp = tab1LabelObj.GetComponent<TextMeshProUGUI>();
+        tab1Tmp.text = "No Color Match";
+        tab1Tmp.fontSize = 28f;
+        tab1Tmp.fontStyle = FontStyles.Bold;
+        tab1Tmp.alignment = TextAlignmentOptions.Center;
+        tab1Tmp.color = Color.white;
+        tab1Tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        tab1Tmp.overflowMode = TextOverflowModes.Ellipsis;
+        if (fontAsset != null) tab1Tmp.font = fontAsset;
+
+        // Tab 2: Color Match
+        var tab2Tr = tabBarObj.transform.Find("TabButton_ColorMatch");
+        GameObject tab2Obj = tab2Tr != null ? tab2Tr.gameObject : null;
+        if (tab2Obj == null)
+        {
+            tab2Obj = new GameObject("TabButton_ColorMatch", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+            tab2Obj.transform.SetParent(tabBarObj.transform, false);
+        }
+        tab2Obj.layer = 5;
+        var t2Rt = tab2Obj.GetComponent<RectTransform>();
+        t2Rt.sizeDelta = new Vector2(380f, 72f);
+        var le2 = tab2Obj.GetComponent<LayoutElement>();
+        if (le2 == null) le2 = tab2Obj.AddComponent<LayoutElement>();
+        le2.minWidth = 100f;
+        le2.preferredWidth = 380f;
+        le2.preferredHeight = 72f;
+        le2.flexibleWidth = 1f;
+        le2.flexibleHeight = 1f;
+
+        var tab2Img = tab2Obj.GetComponent<Image>();
+        if (buttonSprite != null)
+        {
+            tab2Img.sprite = buttonSprite;
+            tab2Img.type = Image.Type.Sliced;
+        }
+        tab2Img.color = new Color(0.18f, 0.24f, 0.32f, 0.5f);
+        var tab2Btn = tab2Obj.GetComponent<Button>();
+        tab2Btn.targetGraphic = tab2Img;
+
+        var tab2LabelTr = tab2Obj.transform.Find("Label");
+        GameObject tab2LabelObj = tab2LabelTr != null ? tab2LabelTr.gameObject : null;
+        if (tab2LabelObj == null)
+        {
+            tab2LabelObj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tab2LabelObj.transform.SetParent(tab2Obj.transform, false);
+        }
+        tab2LabelObj.layer = 5;
+        var tab2LabelRt = tab2LabelObj.GetComponent<RectTransform>();
+        tab2LabelRt.anchorMin = Vector2.zero;
+        tab2LabelRt.anchorMax = Vector2.one;
+        tab2LabelRt.offsetMin = Vector2.zero;
+        tab2LabelRt.offsetMax = Vector2.zero;
+        tab2LabelRt.pivot = new Vector2(0.5f, 0.5f);
+        tab2LabelRt.anchoredPosition = Vector2.zero;
+        tab2LabelRt.sizeDelta = Vector2.zero;
+        var tab2Tmp = tab2LabelObj.GetComponent<TextMeshProUGUI>();
+        tab2Tmp.text = "Color Match";
+        tab2Tmp.fontSize = 28f;
+        tab2Tmp.fontStyle = FontStyles.Normal;
+        tab2Tmp.alignment = TextAlignmentOptions.Center;
+        tab2Tmp.color = new Color(0.70f, 0.78f, 0.88f, 0.8f);
+        tab2Tmp.textWrappingMode = TextWrappingModes.NoWrap;
+        tab2Tmp.overflowMode = TextOverflowModes.Ellipsis;
+        if (fontAsset != null) tab2Tmp.font = fontAsset;
+
+        if (controller != null)
+        {
+            controller.tabButton1 = tab1Btn;
+            controller.tabButton2 = tab2Btn;
+            controller.tab1Text = tab1Tmp;
+            controller.tab2Text = tab2Tmp;
+            UnityEventTools.RemovePersistentListener(tab1Btn.onClick, controller.SelectNoColorMatchTab);
+            UnityEventTools.AddPersistentListener(tab1Btn.onClick, controller.SelectNoColorMatchTab);
+            UnityEventTools.RemovePersistentListener(tab2Btn.onClick, controller.SelectExactColorMatchTab);
+            UnityEventTools.AddPersistentListener(tab2Btn.onClick, controller.SelectExactColorMatchTab);
+            EditorUtility.SetDirty(controller);
+        }
+
+        // 5️⃣ Perfect ScrollRect and LevelGrid layout
         var grid = GameObject.Find("LevelGrid");
         if (grid != null)
         {
@@ -310,7 +488,7 @@ public static class SceneSetupUtility
                 sRt.anchorMax = Vector2.one;
                 sRt.pivot = new Vector2(0.5f, 0.5f);
                 sRt.offsetMin = new Vector2(0f, 165f);     // 165px above bottom edge
-                sRt.offsetMax = new Vector2(0f, -330f);    // 330px below top edge
+                sRt.offsetMax = new Vector2(0f, -350f);    // 350px below top edge (leaves room for TabBar)
 
                 // Remove redundant mask on root if present
                 var rootMask = scrollViewObj.GetComponent<Mask>();

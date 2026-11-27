@@ -87,6 +87,8 @@ public class CameraScaler : MonoBehaviour
 
     void Update()
     {
+        if (Screen.height <= 0 || Screen.width <= 0) return;
+
         // Recalculate if aspect ratio changes (e.g., window resize on PC)
         float currentAspect = (float)Screen.width / Screen.height;
         if (!Mathf.Approximately(currentAspect, lastAspect))
@@ -97,6 +99,9 @@ public class CameraScaler : MonoBehaviour
 
     void AdjustCamera()
     {
+        if (Screen.height <= 0 || Screen.width <= 0) return;
+        if (referenceHeight <= 0f || referenceWidth <= 0f) return;
+
         if (cam == null) cam = GetComponent<Camera>();
         if (cam != null && overrideCameraColor)
         {
@@ -107,6 +112,7 @@ public class CameraScaler : MonoBehaviour
 
         float referenceAspect = referenceWidth / referenceHeight; // 0.5625 for 9:16
         float currentAspect = (float)Screen.width / Screen.height;
+        if (float.IsNaN(currentAspect) || float.IsInfinity(currentAspect) || currentAspect <= 0f) return;
         lastAspect = currentAspect;
 
         if (currentAspect <= referenceAspect)
@@ -146,13 +152,16 @@ public class CameraScaler : MonoBehaviour
             float camWidth = camHeight * cam.aspect;
 
             Vector2 spriteSize = backgroundRenderer.sprite.rect.size / backgroundRenderer.sprite.pixelsPerUnit;
-            if (spriteSize.x > 0 && spriteSize.y > 0)
+            if (spriteSize.x > 0 && spriteSize.y > 0 && !float.IsNaN(camWidth) && !float.IsInfinity(camWidth) && camWidth > 0f)
             {
                 float scaleX = camWidth / spriteSize.x;
                 float scaleY = camHeight / spriteSize.y;
                 float scale = Mathf.Max(scaleX, scaleY);
-                backgroundRenderer.transform.localScale = new Vector3(scale, scale, 1f);
-                backgroundRenderer.transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);
+                if (!float.IsNaN(scale) && !float.IsInfinity(scale) && scale > 0f)
+                {
+                    backgroundRenderer.transform.localScale = new Vector3(scale, scale, 1f);
+                    backgroundRenderer.transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, 0f);
+                }
             }
         }
     }

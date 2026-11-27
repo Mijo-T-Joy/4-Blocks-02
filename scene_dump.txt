@@ -197,100 +197,114 @@
     - GlassPlate (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_0_0 (Pos: (-2.50, -2.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - GridCell_1_0 (Pos: (-1.50, -2.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
     - GridCell_2_0 (Pos: (-0.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_3_0 (Pos: (0.50, -2.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_4_0 (Pos: (1.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_5_0 (Pos: (2.50, -2.50, 0.00))
+      [C] GridCellDot
+    - TargetCellFrame_5_0 (Pos: (2.50, -2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_0_1 (Pos: (-2.50, -1.50, 0.00))
+    - GridCell_0_1 (Pos: (-2.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_1_1 (Pos: (-1.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_2_1 (Pos: (-0.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_3_1 (Pos: (0.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_4_1 (Pos: (1.50, -1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_5_1 (Pos: (2.50, -1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_0_2 (Pos: (-2.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_1_2 (Pos: (-1.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_2_2 (Pos: (-0.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_3_2 (Pos: (0.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_5_2 (Pos: (2.50, -0.50, 0.00))
+      [C] GridCellDot
+    - TargetCellFrame_5_2 (Pos: (2.50, -0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_1_3 (Pos: (-1.50, 0.50, 0.00))
+    - GridCell_0_3 (Pos: (-2.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
+    - GridCell_1_3 (Pos: (-1.50, 0.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_2_3 (Pos: (-0.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_3_3 (Pos: (0.50, 0.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_4_3 (Pos: (1.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_5_3 (Pos: (2.50, 0.50, 0.00))
+      [C] GridCellDot
+    - TargetCellFrame_5_3 (Pos: (2.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - TargetCellFrame_1_4 (Pos: (-1.50, 1.50, 0.00))
+    - GridCell_0_4 (Pos: (-2.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
+    - GridCell_1_4 (Pos: (-1.50, 1.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_2_4 (Pos: (-0.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_3_4 (Pos: (0.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_4_4 (Pos: (1.50, 1.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_5_4 (Pos: (2.50, 1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-    - TargetCellFrame_1_5 (Pos: (-1.50, 2.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_2_5 (Pos: (-0.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_3_5 (Pos: (0.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
+      [C] GridCellDot
     - GridCell_4_5 (Pos: (1.50, 2.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_5_5 (Pos: (2.50, 2.50, 0.00))
+      [C] GridCellDot
+    - TargetCellFrame_5_5 (Pos: (2.50, 2.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - WallCross_4_1 (Pos: (1.50, -1.50, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+    - WallCross_3_3 (Pos: (0.50, 0.50, 0.00))
       [C] Transform
       [C] SpriteRenderer
     - WallCross_4_2 (Pos: (1.50, -0.50, 0.00))
@@ -299,11 +313,18 @@
     - PlayableAreaBorder (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_0_4 (Pos: (-2.50, 1.50, 0.00))
+  - Wall_0_0 (Pos: (-2.50, -2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] BoxCollider2D
-    - Shadow (Pos: (-2.42, 1.41, 0.00))
+    - Shadow (Pos: (-2.42, -2.59, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Wall_1_5 (Pos: (-1.50, 2.50, 0.00))
+    [C] Transform
+    [C] SpriteRenderer
+    [C] BoxCollider2D
+    - Shadow (Pos: (-1.42, 2.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
   - Wall_0_5 (Pos: (-2.50, 2.50, 0.00))
@@ -313,11 +334,39 @@
     - Shadow (Pos: (-2.42, 2.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_0_3 (Pos: (-2.50, 0.50, 0.00))
+  - Wall_5_4 (Pos: (2.50, 1.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] BoxCollider2D
-    - Shadow (Pos: (-2.42, 0.41, 0.00))
+    - Shadow (Pos: (2.58, 1.41, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Wall_1_0 (Pos: (-1.50, -2.50, 0.00))
+    [C] Transform
+    [C] SpriteRenderer
+    [C] BoxCollider2D
+    - Shadow (Pos: (-1.42, -2.59, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Wall_3_0 (Pos: (0.50, -2.50, 0.00))
+    [C] Transform
+    [C] SpriteRenderer
+    [C] BoxCollider2D
+    - Shadow (Pos: (0.58, -2.59, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Wall_4_1 (Pos: (1.50, -1.50, 0.00))
+    [C] Transform
+    [C] SpriteRenderer
+    [C] BoxCollider2D
+    - Shadow (Pos: (1.58, -1.59, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Wall_3_3 (Pos: (0.50, 0.50, 0.00))
+    [C] Transform
+    [C] SpriteRenderer
+    [C] BoxCollider2D
+    - Shadow (Pos: (0.58, 0.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
   - Wall_4_2 (Pos: (1.50, -0.50, 0.00))
@@ -327,52 +376,52 @@
     - Shadow (Pos: (1.58, -0.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_01 (Pos: (-0.50, 2.50, 0.00))
+  - Block_01 (Pos: (-1.50, -0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-0.42, 2.41, 0.00))
+    - Shadow (Pos: (-1.42, -0.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_02 (Pos: (0.50, 0.50, 0.00))
+  - Block_02 (Pos: (-0.50, -0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (0.58, 0.41, 0.00))
+    - Shadow (Pos: (-0.42, -0.59, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_03 (Pos: (-1.50, -2.50, 0.00))
+  - Block_03 (Pos: (-1.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-1.42, -2.59, 0.00))
+    - Shadow (Pos: (-1.42, 0.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_04 (Pos: (1.50, -1.50, 0.00))
+  - Block_04 (Pos: (-0.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (1.58, -1.59, 0.00))
+    - Shadow (Pos: (-0.42, 0.41, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Target_01 (Pos: (-2.50, -1.50, 0.00))
+  - Target_01 (Pos: (2.50, 0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_02 (Pos: (-1.50, 0.50, 0.00))
+  - Target_02 (Pos: (2.50, -2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_03 (Pos: (-1.50, 2.50, 0.00))
+  - Target_03 (Pos: (2.50, -0.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_04 (Pos: (-1.50, 1.50, 0.00))
+  - Target_04 (Pos: (2.50, 2.50, 0.00))
     [C] Transform
     [C] SpriteRenderer
 - BGCanvas (Pos: (0.00, 0.00, 90.00))

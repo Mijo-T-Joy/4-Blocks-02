@@ -128,12 +128,19 @@ public class LevelCompleteController : MonoBehaviour
             nextLevelButton.onClick.RemoveAllListeners();
             nextLevelButton.onClick.AddListener(OnNextLevelClicked);
 
-            // If player finished the last level, adjust next button label
-            int totalLevels = (levelRegistry != null && levelRegistry.levels != null)
-                ? levelRegistry.levels.Length
-                : 27;
+            // If player finished the last level in this mode, adjust next button label
+            bool hasNextLevel = false;
+            if (levelRegistry != null)
+            {
+                hasNextLevel = levelRegistry.GetNextLevelIndexInMode(currentLevelIndex) != -1;
+            }
+            else
+            {
+                int totalLevels = 27;
+                hasNextLevel = currentLevelIndex + 1 < totalLevels;
+            }
 
-            if (currentLevelIndex >= totalLevels - 1)
+            if (!hasNextLevel)
             {
                 var label = nextLevelButton.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null) label.text = "FINISH";
@@ -180,13 +187,20 @@ public class LevelCompleteController : MonoBehaviour
     public void OnNextLevelClicked()
     {
         PlayClickSound();
-        int totalLevels = (levelRegistry != null && levelRegistry.levels != null)
-            ? levelRegistry.levels.Length
-            : 27;
-
-        if (currentLevelIndex + 1 < totalLevels)
+        int nextIndex = -1;
+        if (levelRegistry != null)
         {
-            LevelSelectController.SelectedLevelIndex = currentLevelIndex + 1;
+            nextIndex = levelRegistry.GetNextLevelIndexInMode(currentLevelIndex);
+        }
+        else
+        {
+            int totalLevels = 27;
+            if (currentLevelIndex + 1 < totalLevels) nextIndex = currentLevelIndex + 1;
+        }
+
+        if (nextIndex != -1)
+        {
+            LevelSelectController.SelectedLevelIndex = nextIndex;
             SceneManager.LoadScene("GamePlay");
         }
         else

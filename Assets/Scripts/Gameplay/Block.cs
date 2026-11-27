@@ -4,36 +4,16 @@ using UnityEngine;
 /// <summary>
 /// Controls a single puzzle block's sliding movement.
 ///
-/// IMPORTANT DESIGN CHANGE FROM V1:
-///   v1: Each block read input independently (WASD/swipe events)
-///   v2: Block is a PASSIVE MOVER — it does NOT read input.
-///       GameManager decides when and where to slide, then calls
-///       SetSlideTarget() and StartSliding() on this block.
-///
 /// HOW SLIDING WORKS:
 ///   1. GameManager calls SetSlideTarget(destination, gridSystem)
-///      → Block stores the target world position
+///      → Block stores the target world position and movement direction
 ///   2. GameManager calls StartSliding()
-///      → Block starts lerping toward the target in FixedUpdate()
-///   3. When close enough, block snaps to exact grid position
+///      → Block moves toward the target in FixedUpdate()
+///      → As the block traverses each grid cell along the path, it triggers
+///        the grid cell dot breathing animation below it.
+///   3. When close enough, block snaps to exact grid position.
 ///   4. Block fires OnStopped event → GameManager counts it
 ///   5. When all 4 blocks fire OnStopped, GameManager checks win
-///
-/// WHY LERP INSTEAD OF VELOCITY:
-///   v1 used rb.linearVelocity which caused blocks to overshoot or jitter.
-///   Lerping with rb.MovePosition() gives smooth, predictable movement
-///   that always lands on exact grid positions.
-///
-/// PHYSICS SETUP (do this on the Prefab in Unity):
-///   Rigidbody2D:
-///     - Body Type: Dynamic
-///     - Gravity Scale: 0
-///     - Collision Detection: Continuous
-///     - Constraints: Freeze Rotation Z
-///   BoxCollider2D:
-///     - Size: 0.95 × 0.95 (slight gap prevents blocks from "sticking")
-///   Physics Material 2D:
-///     - Friction: 0, Bounciness: 0 (assign to the collider)
 /// </summary>
 public class Block : MonoBehaviour
 {
@@ -75,9 +55,6 @@ public class Block : MonoBehaviour
     /// This is in GRID coordinates (includes boundary wall offset).
     /// </summary>
     public Vector2Int GridPosition { get; private set; }
-    
-    // The target grid cell we are sliding towards
-    private Vector2Int targetGridPosition;
 
     // ──────────────────────────────────────────────
     //  EVENTS
@@ -96,6 +73,12 @@ public class Block : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector3 targetWorldPosition;
+    private Vector2Int targetGridPosition;
+    private GridSystem gridSystem;
+
+    // Slide tracking for path dot triggers
+    private Vector2Int slideDirNormalized;
+    private Vector2Int lastTriggeredGridPos = new Vector2Int(-1, -1);
 
     // ──────────────────────────────────────────────
     //  UNITY LIFECYCLE
@@ -120,6 +103,9 @@ public class Block : MonoBehaviour
                                               slideSpeed * Time.fixedDeltaTime);
         rb.MovePosition(newPos);
 
+        // Movement path: trigger grid cell dots as block traverses over them
+        UpdatePathDotAnimations(newPos);
+
         // Check if we've arrived
         float distance = Vector3.Distance(newPos, targetWorldPosition);
         if (distance <= snapThreshold)
@@ -130,13 +116,50 @@ public class Block : MonoBehaviour
             IsSliding = false;
             HasTarget = false;
 
-            // if (AudioManager.Instance != null)
-            // {
-            //     AudioManager.Instance.PlayHitSound();
-            // }
+            // Ensure destination cell dot is triggered
+            if (lastTriggeredGridPos != targetGridPosition && LevelManager.Instance != null)
+            {
+                LevelManager.Instance.AnimateCellDot(targetGridPosition);
+                lastTriggeredGridPos = targetGridPosition;
+            }
 
             // Notify GameManager that this block has stopped
             OnStopped?.Invoke();
+        }
+    }
+
+    // ──────────────────────────────────────────────
+    //  PATH DOT TRIGGER HELPERS
+    // ──────────────────────────────────────────────
+
+    /// <summary>
+    /// Checks which grid cells the block enters and triggers their breathing dot animation.
+    /// Handles multi-cell hops per frame so no dots along the path are ever skipped.
+    /// </summary>
+    private void UpdatePathDotAnimations(Vector3 currentWorldPos)
+    {
+        if (gridSystem == null || LevelManager.Instance == null) return;
+
+        Vector2Int currentCell = gridSystem.WorldToGrid(currentWorldPos);
+        if (currentCell != lastTriggeredGridPos)
+        {
+            if (slideDirNormalized != Vector2Int.zero && lastTriggeredGridPos.x >= 0 && lastTriggeredGridPos.y >= 0)
+            {
+                Vector2Int step = lastTriggeredGridPos;
+                // Step through any intervening cells in case of high frame velocity
+                while (step != currentCell)
+                {
+                    step += slideDirNormalized;
+                    LevelManager.Instance.AnimateCellDot(step);
+                    if (step == currentCell) break;
+                }
+            }
+            else
+            {
+                LevelManager.Instance.AnimateCellDot(currentCell);
+            }
+
+            lastTriggeredGridPos = currentCell;
         }
     }
 
@@ -147,24 +170,27 @@ public class Block : MonoBehaviour
     /// <summary>
     /// Sets where this block should slide to.
     /// Called by GameManager BEFORE StartSliding().
-    ///
-    /// If destination == current position, HasTarget stays false
-    /// and the block won't move (it's already at a wall).
     /// </summary>
     public void SetSlideTarget(Vector2Int gridDestination, GridSystem gridSystem)
     {
+        this.gridSystem = gridSystem;
         Vector3 worldDest = gridSystem.GridToWorld(gridDestination);
 
         if (Vector3.Distance(transform.position, worldDest) < snapThreshold)
         {
             // Already at destination — no need to slide
             HasTarget = false;
+            slideDirNormalized = Vector2Int.zero;
             return;
         }
 
         targetGridPosition = gridDestination;
         targetWorldPosition = worldDest;
         HasTarget = true;
+
+        int dirX = Math.Sign(targetGridPosition.x - GridPosition.x);
+        int dirY = Math.Sign(targetGridPosition.y - GridPosition.y);
+        slideDirNormalized = new Vector2Int(dirX, dirY);
     }
 
     /// <summary>
@@ -174,7 +200,9 @@ public class Block : MonoBehaviour
     public void StartSliding()
     {
         if (!HasTarget) return;
+
         IsSliding = true;
+        lastTriggeredGridPos = GridPosition;
 
         if (AudioManager.Instance != null)
         {
@@ -191,8 +219,12 @@ public class Block : MonoBehaviour
     /// </summary>
     public void TeleportToGrid(Vector2Int gridPosition, GridSystem gridSystem)
     {
+        this.gridSystem = gridSystem;
         GridPosition = gridPosition;
         targetGridPosition = gridPosition;
+        slideDirNormalized = Vector2Int.zero;
+        lastTriggeredGridPos = gridPosition;
+
         Vector3 worldPos = gridSystem.GridToWorld(gridPosition);
         transform.position = worldPos;
         if (rb == null) rb = GetComponent<Rigidbody2D>();
@@ -203,11 +235,9 @@ public class Block : MonoBehaviour
 
     /// <summary>
     /// Snaps the block to the nearest grid cell center.
-    /// Safety method — call if the block somehow ends up between cells.
     /// </summary>
     public void SnapToGrid()
     {
-        // No longer supports snapping without GridSystem since grid formula involves dynamic offsets.
-        // Call TeleportToGrid(GridPosition, gridSystem) instead to snap reliably if needed.
+        // Safety method
     }
 }

@@ -102,6 +102,9 @@ public class UIGradient : BaseMeshEffect
         float width = maxX - minX;
         float height = maxY - minY;
 
+        if (float.IsNaN(width) || float.IsInfinity(width) || float.IsNaN(height) || float.IsInfinity(height) || width <= 0f || height <= 0f)
+            return;
+
         // Color each vertex based on its normalized position
         for (int i = 0; i < vertices.Count; i++)
         {

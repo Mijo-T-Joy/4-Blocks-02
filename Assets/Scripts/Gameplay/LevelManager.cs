@@ -121,6 +121,23 @@ public class LevelManager : MonoBehaviour
     [Range(5f, 40f)]
     public float blockSlideSpeed = 15f;
 
+    [Header("Grid Dot Animation")]
+    [Tooltip("If true, grid cell dots breathe (shrink & restore) as blocks slide over them")]
+    public bool animateGridDotsOnBlockSlide = true;
+
+    [Tooltip("Target scale multiplier when fully compressed by a block (e.g. 0.25 = 25% size)")]
+    [Range(0.05f, 0.8f)]
+    public float dotShrinkScale = 0.25f;
+
+    [Tooltip("Duration to shrink down when the block moves above it (seconds)")]
+    public float dotShrinkDuration = 0.08f;
+
+    [Tooltip("Duration to bounce back to normal size (seconds)")]
+    public float dotRecoverDuration = 0.22f;
+
+    [Tooltip("Overshoot multiplier when restoring")]
+    public float dotOvershoot = 1.12f;
+
     [Header("Acrylic Gem Sprites (Frosted / Monument Valley Style)")]
     public Sprite greenGemSprite;
     public Sprite redGemSprite;
@@ -129,10 +146,15 @@ public class LevelManager : MonoBehaviour
     public Sprite wallGemSprite;
 
     // ──────────────────────────────────────────────
-    //  RUNTIME STATE
+    //  SINGLETON & RUNTIME STATE
     // ──────────────────────────────────────────────
 
+    public static LevelManager Instance { get; private set; }
+
     public LevelData CurrentLevelData { get; private set; }
+
+    // Grid dot component lookup for fast O(1) triggering during block slides
+    private GridCellDot[,] gridDots;
 
     // Keep track of spawned objects so we can destroy them on reload
     private List<GameObject> spawnedBoardElements = new List<GameObject>();
@@ -148,12 +170,14 @@ public class LevelManager : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         // Clean up any leftover editor preview objects or duplicate objects
         CleanAllOrphanedObjects();
     }
 
     private void OnDestroy()
     {
+        if (Instance == this) Instance = null;
         ReleaseRuntimeBorderResources();
     }
 
@@ -203,6 +227,25 @@ public class LevelManager : MonoBehaviour
             );
         }
         return gridTargets;
+    }
+
+    /// <summary>
+    /// Triggers the breathing animation on the grid cell dot at the given coordinate.
+    /// Called when a block passes over this cell during sliding.
+    /// </summary>
+    public void AnimateCellDot(Vector2Int pos)
+    {
+        if (!animateGridDotsOnBlockSlide || gridDots == null) return;
+
+        if (pos.x >= 0 && pos.x < gridDots.GetLength(0) &&
+            pos.y >= 0 && pos.y < gridDots.GetLength(1))
+        {
+            GridCellDot dot = gridDots[pos.x, pos.y];
+            if (dot != null)
+            {
+                dot.TriggerBreathe();
+            }
+        }
     }
 
     /// <summary>
@@ -280,6 +323,7 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public void ClearLevel()
     {
+        gridDots = null;
         ReleaseRuntimeBorderResources();
         CleanAllOrphanedObjects();
     }
@@ -426,6 +470,8 @@ public class LevelManager : MonoBehaviour
         Sprite cellDotSprite = GetGridCellDotSprite();
         Sprite targetFrameSprite = GetTargetCellFrameSprite();
 
+        gridDots = new GridCellDot[level.gridWidth, level.gridHeight];
+
         if (cellDotSprite != null || targetFrameSprite != null)
         {
             for (int y = 0; y < level.gridHeight; y++)
@@ -472,6 +518,16 @@ public class LevelManager : MonoBehaviour
                         cellSr.color = gridCellColor;
                         cellSr.sortingOrder = -7;
                         cellObj.SetActive(showGridCellFrames);
+
+                        if (animateGridDotsOnBlockSlide)
+                        {
+                            GridCellDot dot = cellObj.AddComponent<GridCellDot>();
+                            dot.shrinkScale = dotShrinkScale;
+                            dot.shrinkDuration = dotShrinkDuration;
+                            dot.recoverDuration = dotRecoverDuration;
+                            dot.overshoot = dotOvershoot;
+                            gridDots[x, y] = dot;
+                        }
                     }
                 }
             }

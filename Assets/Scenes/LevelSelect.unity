@@ -1138,6 +1138,18 @@ MonoBehaviour:
   levelButtonPrefab: {fileID: 8233380713694158846, guid: 64f7a03612c98bc4bb431d25098a39f1, type: 3}
   buttonParent: {fileID: 1608547991}
   totalStarsText: {fileID: 1113192236}
+  tabButton1: {fileID: 0}
+  tabButton2: {fileID: 0}
+  tab1Text: {fileID: 0}
+  tab2Text: {fileID: 0}
+  tab1Title: Standard
+  tab2Title: Expert
+  activeTabColor: {r: 0.22, g: 0.58, b: 0.98, a: 1}
+  inactiveTabColor: {r: 0.18, g: 0.24, b: 0.32, a: 0.5}
+  activeTabTextColor: {r: 1, g: 1, b: 1, a: 1}
+  inactiveTabTextColor: {r: 0.7, g: 0.78, b: 0.88, a: 0.8}
+  useTabRelativeNumbering: 1
+  showAllStarsAcrossTabs: 1
   unlockedColor: {r: 0.2, g: 0.6, b: 1, a: 1}
   completedColor: {r: 0.2, g: 0.8, b: 0.3, a: 1}
   lockedColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.6}

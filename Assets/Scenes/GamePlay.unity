@@ -2909,7 +2909,7 @@ MonoBehaviour:
   showBoardShadow: 0
   showGridCellFrames: 1
   showTargetCellFrame: 1
-  gridCellColor: {r: 1, g: 1, b: 1, a: 0.09411765}
+  gridCellColor: {r: 1, g: 1, b: 1, a: 0.7294118}
   showWallBlocks: 0
   showIndependentWallCross: 1
   showPlayableAreaBorder: 1
@@ -2923,12 +2923,17 @@ MonoBehaviour:
   blockShadowSprite: {fileID: 21300000, guid: 8e5f2a10b4c849129d2b77a11223344a, type: 3}
   boardShadowSprite: {fileID: 21300000, guid: 9a6f3b21c5d94823ae3c88b22334455b, type: 3}
   frostedGlassBoardSprite: {fileID: 21300000, guid: 3f8a4e10c7b94928b5e61234a99d88cc, type: 3}
-  gridCellFrameSprite: {fileID: 21300000, guid: 5b7d9f21e8c04937a6f72345b00e99dd, type: 3}
-  targetCellFrameSprite: {fileID: 21300000, guid: b629ffe2cb4815748b46727602fa2294, type: 3}
-  gridCellDotSprite: {fileID: 21300000, guid: 5b7d9f21e8c04937a6f72345b00e99dd, type: 3}
+  gridCellFrameSprite: {fileID: 21300000, guid: 2ba1e5a1548d0d24d8a591c2bb2696f1, type: 3}
+  targetCellFrameSprite: {fileID: 21300000, guid: 2ba1e5a1548d0d24d8a591c2bb2696f1, type: 3}
+  gridCellDotSprite: {fileID: 21300000, guid: 2ba1e5a1548d0d24d8a591c2bb2696f1, type: 3}
   targetDishSprite: {fileID: 21300000, guid: 7534d138dcca40d0baed56e1be3a56d9, type: 3}
   independentWallCrossSprite: {fileID: 21300000, guid: afba6e28605b4f238c6fd46e601ff9be, type: 3}
   blockSlideSpeed: 20
+  animateGridDotsOnBlockSlide: 1
+  dotShrinkScale: 0.4
+  dotShrinkDuration: 0.08
+  dotRecoverDuration: 0.5
+  dotOvershoot: 1.12
   greenGemSprite: {fileID: 21300000, guid: c3d4e5f6a1b24738495061728394051c, type: 3}
   redGemSprite: {fileID: 21300000, guid: a1b2c3d4e5f64718293041526374859a, type: 3}
   blueGemSprite: {fileID: 21300000, guid: b2c3d4e5f6a14728394051627384950b, type: 3}

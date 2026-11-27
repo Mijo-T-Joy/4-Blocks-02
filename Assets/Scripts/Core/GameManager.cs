@@ -523,6 +523,16 @@ public class GameManager : MonoBehaviour
         // Save progress, stars, and best moves
         LevelProgressManager.SaveLevelResult(currentLevelIndex, starsEarned, moveCount);
 
+        // Unlock next level in this mode
+        if (levelRegistry != null)
+        {
+            int nextIdx = levelRegistry.GetNextLevelIndexInMode(currentLevelIndex);
+            if (nextIdx != -1)
+            {
+                LevelProgressManager.UnlockLevel(nextIdx);
+            }
+        }
+
         // Populate session data for LevelComplete scene
         LevelProgressManager.LastCompletedLevelIndex = currentLevelIndex;
         LevelProgressManager.LastEarnedStars = starsEarned;
@@ -761,15 +771,20 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Loads the next level. Call this from the WinScreen "Next Level" button.
+    /// Loads the next level in the current mode. Call this from the WinScreen "Next Level" button.
     /// </summary>
     public void LoadNextLevel()
     {
         Time.timeScale = 1f;
-        if (levelRegistry != null && levelRegistry.levels.Length > 0
-            && currentLevelIndex < levelRegistry.levels.Length - 1)
+        int nextIndex = -1;
+        if (levelRegistry != null)
         {
-            currentLevelIndex++;
+            nextIndex = levelRegistry.GetNextLevelIndexInMode(currentLevelIndex);
+        }
+
+        if (nextIndex != -1)
+        {
+            currentLevelIndex = nextIndex;
 
             // Unsubscribe from old blocks
             if (blocks != null)
@@ -784,7 +799,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("You beat all levels! Returning to level select.");
+            Debug.Log("You beat all levels in this mode! Returning to level select.");
             GoToLevelSelect();
         }
     }

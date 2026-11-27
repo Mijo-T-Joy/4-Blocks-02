@@ -16,6 +16,7 @@ public static class LevelProgressManager
     private const string STARS_KEY = "LevelStars_";
     private const string BEST_MOVES_KEY = "BestMoves_";
     private const string FREE_PLAY_KEY = "FreePlayMode";
+    private const string UNLOCKED_KEY = "LevelUnlocked_";
 
     // ──────────────────────────────────────────────
     //  SESSION WIN DATA (for LevelComplete scene)
@@ -56,6 +57,7 @@ public static class LevelProgressManager
     /// <summary>
     /// Returns true if the given level index is playable.
     /// When Free Play is enabled, all levels are playable.
+    /// Level 0 is always unlocked. Completed or explicitly unlocked levels are playable.
     /// </summary>
     public static bool IsLevelUnlocked(int levelIndex)
     {
@@ -64,7 +66,31 @@ public static class LevelProgressManager
             return true;
         }
 
+        if (levelIndex == 0)
+        {
+            return true;
+        }
+
+        if (IsLevelCompleted(levelIndex))
+        {
+            return true;
+        }
+
+        if (PlayerPrefs.GetInt(UNLOCKED_KEY + levelIndex, 0) == 1)
+        {
+            return true;
+        }
+
         return levelIndex <= GetHighestUnlockedLevel();
+    }
+
+    /// <summary>
+    /// Explicitly marks a level as unlocked (e.g., first level of a mode tab or next level in sequence).
+    /// </summary>
+    public static void UnlockLevel(int levelIndex)
+    {
+        PlayerPrefs.SetInt(UNLOCKED_KEY + levelIndex, 1);
+        PlayerPrefs.Save();
     }
 
     /// <summary>
@@ -147,6 +173,20 @@ public static class LevelProgressManager
     }
 
     /// <summary>
+    /// Calculates the total stars collected for a specific subset of level indices (e.g., active tab).
+    /// </summary>
+    public static int GetTotalStarsForLevels(System.Collections.Generic.IEnumerable<int> levelIndices)
+    {
+        if (levelIndices == null) return 0;
+        int total = 0;
+        foreach (int idx in levelIndices)
+        {
+            total += GetLevelStars(idx);
+        }
+        return total;
+    }
+
+    /// <summary>
     /// Wipes all saved progress. Useful for testing or a "Reset" button.
     /// </summary>
     public static void ResetAllProgress()
@@ -157,6 +197,7 @@ public static class LevelProgressManager
             PlayerPrefs.DeleteKey(COMPLETED_KEY + i);
             PlayerPrefs.DeleteKey(STARS_KEY + i);
             PlayerPrefs.DeleteKey(BEST_MOVES_KEY + i);
+            PlayerPrefs.DeleteKey(UNLOCKED_KEY + i);
         }
         PlayerPrefs.DeleteKey(HIGHEST_KEY);
         PlayerPrefs.Save();

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -11,17 +12,18 @@ using TMPro;
 ///   - UNLOCKED + NOT PLAYED → colored button with just the number
 ///   - LOCKED                → grayed out, non-interactable, shows "🔒"
 ///
-/// SETUP IN UNITY:
-///   1. Create a new scene called "LevelSelect"
-///   2. Add a Canvas (Screen Space - Overlay, Scale With Screen Size 1080×1920)
-///   3. Add a Panel with a GridLayoutGroup as the button container
-///   4. Create a LevelButton prefab (Button + child TextMeshProUGUI)
-///   5. Attach this script to an empty GameObject in the scene
-///   6. Assign: levelRegistry, levelButtonPrefab, buttonParent
-///   7. Add this scene as index 0 in Build Settings
+/// Tabs:
+///   - Tab 1: No target color match levels (Any target)
+///   - Tab 2: Exact color match levels
 /// </summary>
 public class LevelSelectController : MonoBehaviour
 {
+    public enum LevelTab
+    {
+        NoColorMatch = 0,
+        ExactColorMatch = 1
+    }
+
     [Header("References")]
     [Tooltip("The master level registry asset")]
     public LevelRegistry levelRegistry;
@@ -34,6 +36,43 @@ public class LevelSelectController : MonoBehaviour
 
     [Tooltip("Optional text element to display total stars collected (e.g., 'Stars: 15 / 81')")]
     public TextMeshProUGUI totalStarsText;
+
+    [Header("Mode Tabs")]
+    [Tooltip("Button for Tab 1 (no target color match levels)")]
+    public Button tabButton1;
+
+    [Tooltip("Button for Tab 2 (exact color match levels)")]
+    public Button tabButton2;
+
+    [Tooltip("Text label for Tab 1 button")]
+    public TextMeshProUGUI tab1Text;
+
+    [Tooltip("Text label for Tab 2 button")]
+    public TextMeshProUGUI tab2Text;
+
+    [Tooltip("Display title for Tab 1")]
+    public string tab1Title = "No Color Match";
+
+    [Tooltip("Display title for Tab 2")]
+    public string tab2Title = "Color Match";
+
+    [Tooltip("Active tab button background tint")]
+    public Color activeTabColor = new Color(0.22f, 0.58f, 0.98f, 1f);
+
+    [Tooltip("Inactive tab button background tint")]
+    public Color inactiveTabColor = new Color(0.18f, 0.24f, 0.32f, 0.5f);
+
+    [Tooltip("Active tab text label color")]
+    public Color activeTabTextColor = Color.white;
+
+    [Tooltip("Inactive tab text label color")]
+    public Color inactiveTabTextColor = new Color(0.70f, 0.78f, 0.88f, 0.8f);
+
+    [Tooltip("If true, buttons in each tab are numbered starting from 1 (1, 2, 3...). If false, buttons display the registry level index + 1 (e.g. 37, 38).")]
+    public bool useTabRelativeNumbering = false;
+
+    [Tooltip("If true, the top stars counter displays total stars across all tabs. If false, it displays stars for the currently active tab.")]
+    public bool showAllStarsAcrossTabs = false;
 
     [Header("Colors")]
     [Tooltip("Color for unlocked, playable levels")]
@@ -68,6 +107,11 @@ public class LevelSelectController : MonoBehaviour
     /// </summary>
     public static int SelectedLevelIndex = 0;
 
+    /// <summary>
+    /// Remembers the currently active tab across scenes.
+    /// </summary>
+    public static LevelTab ActiveTab = LevelTab.NoColorMatch;
+
     void Awake()
     {
 #if UNITY_EDITOR
@@ -80,6 +124,8 @@ public class LevelSelectController : MonoBehaviour
             emptyStarSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Images/TargetStar_Debossed.png");
         }
 #endif
+        EnsureTabsSetup();
+        UpdateTabVisuals();
     }
 
     void Start()
@@ -89,6 +135,8 @@ public class LevelSelectController : MonoBehaviour
             AudioManager.Instance.PlayBGM();
         }
         EnsureScrollViewSetup();
+        EnsureTabsSetup();
+        UpdateTabVisuals();
         BuildLevelButtons();
     }
 
@@ -150,12 +198,12 @@ public class LevelSelectController : MonoBehaviour
                 }
             }
 
-            // 5. Ensure scroll view top is 330 and bottom is 165
+            // 5. Ensure scroll view top is 350 (leaving room for the TabBar) and bottom is 165
             var scrollRt = scrollRect.GetComponent<RectTransform>();
             if (scrollRt != null)
             {
                 scrollRt.offsetMin = new Vector2(scrollRt.offsetMin.x, 165f);
-                scrollRt.offsetMax = new Vector2(scrollRt.offsetMax.x, -330f);
+                scrollRt.offsetMax = new Vector2(scrollRt.offsetMax.x, -350f);
             }
 
             // 6. Make LevelScrollView and Viewport completely transparent (no white background block)
@@ -178,7 +226,7 @@ public class LevelSelectController : MonoBehaviour
         }
 
         // Remove any residual Free Play button from LevelSelect (configured via Settings only)
-        var canvas = GetComponentInParent<Canvas>();
+        var canvas = GetCanvas();
         if (canvas != null)
         {
             var oldFp = canvas.transform.Find("FreePlayButton");
@@ -190,7 +238,289 @@ public class LevelSelectController : MonoBehaviour
     }
 
     /// <summary>
-    /// Creates one button per level in the registry.
+    /// Helper to find Canvas regardless of whether LevelSelectController is on a root GameObject or child of Canvas.
+    /// </summary>
+    private Canvas GetCanvas()
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (canvas != null) return canvas;
+        if (buttonParent != null)
+        {
+            canvas = buttonParent.GetComponentInParent<Canvas>();
+            if (canvas != null) return canvas;
+        }
+        return FindFirstObjectByType<Canvas>();
+    }
+
+    /// <summary>
+    /// Finds or creates tab buttons and binds their click events.
+    /// </summary>
+    private void EnsureTabsSetup()
+    {
+        var canvas = GetCanvas();
+        if (canvas == null) return;
+
+        // Auto-reposition TitleText slightly upward to leave room for the TabBar
+        var titleTr = canvas.transform.Find("TitleText");
+        if (titleTr != null)
+        {
+            var tRt = titleTr.GetComponent<RectTransform>();
+            if (tRt != null)
+            {
+                tRt.anchorMin = new Vector2(0.5f, 1f);
+                tRt.anchorMax = new Vector2(0.5f, 1f);
+                tRt.pivot = new Vector2(0.5f, 0.5f);
+                tRt.anchoredPosition = new Vector2(0f, -175f);
+                tRt.sizeDelta = new Vector2(650f, 80f);
+            }
+        }
+
+        // Auto-locate TabBar and buttons if unassigned
+        Transform tabBarTransform = canvas.transform.Find("TabBar");
+        if (tabBarTransform != null)
+        {
+            if (tabButton1 == null)
+            {
+                var b1 = tabBarTransform.Find("TabButton_NoMatch");
+                if (b1 != null) tabButton1 = b1.GetComponent<Button>();
+            }
+            if (tabButton2 == null)
+            {
+                var b2 = tabBarTransform.Find("TabButton_ColorMatch");
+                if (b2 != null) tabButton2 = b2.GetComponent<Button>();
+            }
+        }
+        else if (tabButton1 == null || tabButton2 == null)
+        {
+            // Try to borrow button sprite and font from existing scene elements
+            Sprite btnSprite = null;
+            if (levelButtonPrefab != null)
+            {
+                var pImg = levelButtonPrefab.GetComponent<Image>();
+                if (pImg != null) btnSprite = pImg.sprite;
+            }
+            if (btnSprite == null)
+            {
+                var backImg = canvas.transform.Find("BackButton")?.GetComponent<Image>();
+                if (backImg != null) btnSprite = backImg.sprite;
+            }
+
+            TMP_FontAsset font = null;
+            if (totalStarsText != null) font = totalStarsText.font;
+            if (font == null)
+            {
+                var anyTmp = canvas.GetComponentInChildren<TextMeshProUGUI>();
+                if (anyTmp != null) font = anyTmp.font;
+            }
+
+            // Dynamically create TabBar at runtime if not present in scene hierarchy
+            var tabBarObj = new GameObject("TabBar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(HorizontalLayoutGroup));
+            tabBarObj.transform.SetParent(canvas.transform, false);
+            tabBarObj.layer = 5;
+
+            var tbRt = tabBarObj.GetComponent<RectTransform>();
+            tbRt.anchorMin = new Vector2(0.5f, 1f);
+            tbRt.anchorMax = new Vector2(0.5f, 1f);
+            tbRt.pivot = new Vector2(0.5f, 0.5f);
+            tbRt.anchoredPosition = new Vector2(0f, -270f);
+            tbRt.sizeDelta = new Vector2(800f, 84f);
+
+            var tbImg = tabBarObj.GetComponent<Image>();
+            if (btnSprite != null)
+            {
+                tbImg.sprite = btnSprite;
+                tbImg.type = Image.Type.Sliced;
+            }
+            tbImg.color = new Color(0.12f, 0.17f, 0.24f, 0.85f);
+
+            var hlg = tabBarObj.GetComponent<HorizontalLayoutGroup>();
+            hlg.padding = new RectOffset(6, 6, 6, 6);
+            hlg.spacing = 10f;
+            hlg.childAlignment = TextAnchor.MiddleCenter;
+            hlg.childControlWidth = true;
+            hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = true;
+            hlg.childForceExpandHeight = true;
+
+            // Tab 1: No Color Match
+            var tab1Obj = new GameObject("TabButton_NoMatch", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+            tab1Obj.transform.SetParent(tabBarObj.transform, false);
+            tab1Obj.layer = 5;
+            var t1Rt = tab1Obj.GetComponent<RectTransform>();
+            t1Rt.sizeDelta = new Vector2(380f, 72f);
+            var le1 = tab1Obj.GetComponent<LayoutElement>();
+            le1.minWidth = 100f;
+            le1.preferredWidth = 380f;
+            le1.preferredHeight = 72f;
+            le1.flexibleWidth = 1f;
+            le1.flexibleHeight = 1f;
+
+            var tab1Img = tab1Obj.GetComponent<Image>();
+            if (btnSprite != null)
+            {
+                tab1Img.sprite = btnSprite;
+                tab1Img.type = Image.Type.Sliced;
+            }
+            tab1Img.color = activeTabColor;
+            tabButton1 = tab1Obj.GetComponent<Button>();
+            tabButton1.targetGraphic = tab1Img;
+
+            var tab1LabelObj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tab1LabelObj.transform.SetParent(tab1Obj.transform, false);
+            tab1LabelObj.layer = 5;
+            var lRt1 = tab1LabelObj.GetComponent<RectTransform>();
+            lRt1.anchorMin = Vector2.zero;
+            lRt1.anchorMax = Vector2.one;
+            lRt1.offsetMin = Vector2.zero;
+            lRt1.offsetMax = Vector2.zero;
+            lRt1.pivot = new Vector2(0.5f, 0.5f);
+            lRt1.anchoredPosition = Vector2.zero;
+            lRt1.sizeDelta = Vector2.zero;
+            tab1Text = tab1LabelObj.GetComponent<TextMeshProUGUI>();
+            tab1Text.text = tab1Title;
+            tab1Text.fontSize = 28f;
+            tab1Text.fontStyle = FontStyles.Bold;
+            tab1Text.alignment = TextAlignmentOptions.Center;
+            tab1Text.color = activeTabTextColor;
+            tab1Text.textWrappingMode = TextWrappingModes.NoWrap;
+            tab1Text.overflowMode = TextOverflowModes.Ellipsis;
+            if (font != null) tab1Text.font = font;
+
+            // Tab 2: Color Match
+            var tab2Obj = new GameObject("TabButton_ColorMatch", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+            tab2Obj.transform.SetParent(tabBarObj.transform, false);
+            tab2Obj.layer = 5;
+            var t2Rt = tab2Obj.GetComponent<RectTransform>();
+            t2Rt.sizeDelta = new Vector2(380f, 72f);
+            var le2 = tab2Obj.GetComponent<LayoutElement>();
+            le2.minWidth = 100f;
+            le2.preferredWidth = 380f;
+            le2.preferredHeight = 72f;
+            le2.flexibleWidth = 1f;
+            le2.flexibleHeight = 1f;
+
+            var tab2Img = tab2Obj.GetComponent<Image>();
+            if (btnSprite != null)
+            {
+                tab2Img.sprite = btnSprite;
+                tab2Img.type = Image.Type.Sliced;
+            }
+            tab2Img.color = inactiveTabColor;
+            tabButton2 = tab2Obj.GetComponent<Button>();
+            tabButton2.targetGraphic = tab2Img;
+
+            var tab2LabelObj = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            tab2LabelObj.transform.SetParent(tab2Obj.transform, false);
+            tab2LabelObj.layer = 5;
+            var lRt2 = tab2LabelObj.GetComponent<RectTransform>();
+            lRt2.anchorMin = Vector2.zero;
+            lRt2.anchorMax = Vector2.one;
+            lRt2.offsetMin = Vector2.zero;
+            lRt2.offsetMax = Vector2.zero;
+            lRt2.pivot = new Vector2(0.5f, 0.5f);
+            lRt2.anchoredPosition = Vector2.zero;
+            lRt2.sizeDelta = Vector2.zero;
+            tab2Text = tab2LabelObj.GetComponent<TextMeshProUGUI>();
+            tab2Text.text = tab2Title;
+            tab2Text.fontSize = 28f;
+            tab2Text.fontStyle = FontStyles.Normal;
+            tab2Text.alignment = TextAlignmentOptions.Center;
+            tab2Text.color = inactiveTabTextColor;
+            tab2Text.textWrappingMode = TextWrappingModes.NoWrap;
+            tab2Text.overflowMode = TextOverflowModes.Ellipsis;
+            if (font != null) tab2Text.font = font;
+        }
+
+        if (tabButton1 != null && tab1Text == null)
+        {
+            tab1Text = tabButton1.GetComponentInChildren<TextMeshProUGUI>();
+        }
+        if (tabButton2 != null && tab2Text == null)
+        {
+            tab2Text = tabButton2.GetComponentInChildren<TextMeshProUGUI>();
+        }
+
+        // Wire click listeners
+        if (tabButton1 != null)
+        {
+            tabButton1.onClick.RemoveListener(SelectNoColorMatchTab);
+            tabButton1.onClick.AddListener(SelectNoColorMatchTab);
+        }
+
+        if (tabButton2 != null)
+        {
+            tabButton2.onClick.RemoveListener(SelectExactColorMatchTab);
+            tabButton2.onClick.AddListener(SelectExactColorMatchTab);
+        }
+    }
+
+    /// <summary>
+    /// Updates the color and font weight of each tab button according to ActiveTab.
+    /// </summary>
+    public void UpdateTabVisuals()
+    {
+        bool isTab1 = (ActiveTab == LevelTab.NoColorMatch);
+
+        if (tabButton1 != null)
+        {
+            var img1 = tabButton1.GetComponent<Image>();
+            if (img1 != null) img1.color = isTab1 ? activeTabColor : inactiveTabColor;
+        }
+
+        if (tab1Text != null)
+        {
+            tab1Text.text = tab1Title;
+            tab1Text.color = isTab1 ? activeTabTextColor : inactiveTabTextColor;
+            tab1Text.fontStyle = isTab1 ? FontStyles.Bold : FontStyles.Normal;
+        }
+
+        if (tabButton2 != null)
+        {
+            var img2 = tabButton2.GetComponent<Image>();
+            if (img2 != null) img2.color = !isTab1 ? activeTabColor : inactiveTabColor;
+        }
+
+        if (tab2Text != null)
+        {
+            tab2Text.text = tab2Title;
+            tab2Text.color = !isTab1 ? activeTabTextColor : inactiveTabTextColor;
+            tab2Text.fontStyle = !isTab1 ? FontStyles.Bold : FontStyles.Normal;
+        }
+    }
+
+    /// <summary>
+    /// Selects Tab 1 (no target color match levels).
+    /// </summary>
+    public void SelectNoColorMatchTab()
+    {
+        SwitchTab(LevelTab.NoColorMatch);
+    }
+
+    /// <summary>
+    /// Selects Tab 2 (exact color match levels).
+    /// </summary>
+    public void SelectExactColorMatchTab()
+    {
+        SwitchTab(LevelTab.ExactColorMatch);
+    }
+
+    /// <summary>
+    /// Switches the active level tab, updates UI styling, and refreshes the buttons.
+    /// </summary>
+    public void SwitchTab(LevelTab tab)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayClickSound();
+        }
+
+        ActiveTab = tab;
+        UpdateTabVisuals();
+        BuildLevelButtons();
+    }
+
+    /// <summary>
+    /// Creates buttons for the active tab's levels in the registry.
     /// </summary>
     private void BuildLevelButtons()
     {
@@ -200,23 +530,52 @@ public class LevelSelectController : MonoBehaviour
             return;
         }
 
-        // Clear any existing buttons (in case of re-entry)
+        // Clear any existing buttons (in case of re-entry or tab switch)
         foreach (Transform child in buttonParent)
         {
             Destroy(child.gameObject);
         }
 
-        // Update total stars if text element assigned
-        if (totalStarsText != null && levelRegistry != null && levelRegistry.levels != null)
+        // Filter levels based on the active tab
+        bool targetExact = (ActiveTab == LevelTab.ExactColorMatch);
+        List<int> filteredLevelIndices = levelRegistry.GetLevelIndices(targetExact);
+
+        // Ensure unlock progression for this tab:
+        // The first level in each tab is always unlocked. Subsequent levels unlock sequentially upon beating the predecessor.
+        if (filteredLevelIndices.Count > 0)
         {
-            int earnedStars = LevelProgressManager.GetTotalStars(levelRegistry.levels.Length);
-            int maxStars = levelRegistry.levels.Length * 3;
-            totalStarsText.text = $"Stars: {earnedStars}/{maxStars}";
+            LevelProgressManager.UnlockLevel(filteredLevelIndices[0]);
+            for (int k = 1; k < filteredLevelIndices.Count; k++)
+            {
+                int prevIdx = filteredLevelIndices[k - 1];
+                if (LevelProgressManager.IsLevelCompleted(prevIdx))
+                {
+                    LevelProgressManager.UnlockLevel(filteredLevelIndices[k]);
+                }
+            }
         }
 
-        for (int i = 0; i < levelRegistry.levels.Length; i++)
+        // Update total stars display
+        if (totalStarsText != null)
         {
-            int levelIndex = i; // Capture for lambda
+            if (showAllStarsAcrossTabs)
+            {
+                int earnedStars = LevelProgressManager.GetTotalStars(levelRegistry.levels.Length);
+                int maxStars = levelRegistry.levels.Length * 3;
+                totalStarsText.text = $"Stars: {earnedStars}/{maxStars}";
+            }
+            else
+            {
+                int earnedStars = LevelProgressManager.GetTotalStarsForLevels(filteredLevelIndices);
+                int maxStars = filteredLevelIndices.Count * 3;
+                totalStarsText.text = $"Stars: {earnedStars}/{maxStars}";
+            }
+        }
+
+        for (int tabOrder = 0; tabOrder < filteredLevelIndices.Count; tabOrder++)
+        {
+            int levelIndex = filteredLevelIndices[tabOrder];
+            int orderNumber = tabOrder;
 
             // Instantiate button
             GameObject buttonObj = Instantiate(levelButtonPrefab, buttonParent);
@@ -229,9 +588,11 @@ public class LevelSelectController : MonoBehaviour
             bool isUnlocked = LevelProgressManager.IsLevelUnlocked(levelIndex);
             bool isCompleted = LevelProgressManager.IsLevelCompleted(levelIndex);
 
+            int displayNumber = useTabRelativeNumbering ? (orderNumber + 1) : (levelIndex + 1);
+
             if (isUnlocked)
             {
-                if (label != null) label.text = $"{levelIndex + 1}";
+                if (label != null) label.text = $"{displayNumber}";
 
                 if (isCompleted)
                 {
@@ -252,19 +613,31 @@ public class LevelSelectController : MonoBehaviour
             else
             {
                 // Locked — gray, non-interactable
-                if (label != null) label.text = $"{levelIndex + 1}";
+                if (label != null) label.text = $"{displayNumber}";
                 if (bgImage != null) bgImage.color = lockedColor;
                 button.interactable = false;
                 UpdateLevelButtonStars(buttonObj, 0, isCompleted: false, isLocked: true);
             }
         }
 
-        // Force layout update and start scroll view at top
+        // Force layout update and start scroll view at top safely
         Canvas.ForceUpdateCanvases();
         var scroll = buttonParent.GetComponentInParent<ScrollRect>();
-        if (scroll != null)
+        if (scroll != null && scroll.content != null)
         {
-            scroll.verticalNormalizedPosition = 1f;
+            scroll.StopMovement();
+            var viewport = scroll.viewport != null ? scroll.viewport : scroll.GetComponent<RectTransform>();
+            float contentHeight = scroll.content.rect.height;
+            float viewportHeight = viewport != null ? viewport.rect.height : 0f;
+
+            if (contentHeight > viewportHeight && viewportHeight > 0f)
+            {
+                scroll.verticalNormalizedPosition = 1f;
+            }
+            else
+            {
+                scroll.content.anchoredPosition = Vector2.zero;
+            }
         }
     }
 
@@ -299,10 +672,15 @@ public class LevelSelectController : MonoBehaviour
 
             for (int s = 1; s <= 3; s++)
             {
-                var starObj = new GameObject($"Star_{s}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                var starObj = new GameObject($"Star_{s}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
                 starObj.transform.SetParent(containerObj.transform, false);
                 var srt = starObj.GetComponent<RectTransform>();
                 srt.sizeDelta = new Vector2(36f, 36f);
+                var le = starObj.GetComponent<LayoutElement>();
+                le.minWidth = 36f;
+                le.minHeight = 36f;
+                le.preferredWidth = 36f;
+                le.preferredHeight = 36f;
                 var img = starObj.GetComponent<Image>();
                 img.preserveAspect = true;
                 img.raycastTarget = false;
@@ -359,7 +737,7 @@ public class LevelSelectController : MonoBehaviour
     }
 
     /// <summary>
-    /// Called when a level button is tapped. Stores the index and loads the play scene.
+    /// Called when a level button is tapped. Stores the index, remembers active tab mode, and loads the play scene.
     /// </summary>
     private void OnLevelClicked(int levelIndex)
     {
@@ -368,6 +746,12 @@ public class LevelSelectController : MonoBehaviour
             AudioManager.Instance.PlayClickSound();
         }
         SelectedLevelIndex = levelIndex;
+        if (levelRegistry != null && levelIndex >= 0 && levelIndex < levelRegistry.levels.Length && levelRegistry.levels[levelIndex] != null)
+        {
+            ActiveTab = levelRegistry.levels[levelIndex].requireExactTargetMatch
+                ? LevelTab.ExactColorMatch
+                : LevelTab.NoColorMatch;
+        }
         SceneManager.LoadScene(playSceneName);
     }
 
