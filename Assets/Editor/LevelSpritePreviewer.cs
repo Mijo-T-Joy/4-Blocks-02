@@ -19,8 +19,40 @@ public static class LevelSpritePreviewController
 {
     private const string DefaultRegistryPath = "Assets/Scripts/Data/Levels/MainLevelRegistry.asset";
     private const string GamePlayScenePath = "Assets/Scenes/GamePlay.unity";
+    private const string ActivePreviewSessionKey = "4Blocks_ActivePreviewLevelPath";
 
-    public static LevelData ActivePreviewLevel { get; private set; }
+    private static LevelData activePreviewLevel;
+    public static LevelData ActivePreviewLevel
+    {
+        get
+        {
+            if (activePreviewLevel == null)
+            {
+                string savedPath = SessionState.GetString(ActivePreviewSessionKey, string.Empty);
+                if (!string.IsNullOrEmpty(savedPath))
+                {
+                    activePreviewLevel = AssetDatabase.LoadAssetAtPath<LevelData>(savedPath);
+                }
+            }
+            return activePreviewLevel;
+        }
+        private set
+        {
+            activePreviewLevel = value;
+            if (value != null)
+            {
+                string assetPath = AssetDatabase.GetAssetPath(value);
+                if (!string.IsNullOrEmpty(assetPath))
+                {
+                    SessionState.SetString(ActivePreviewSessionKey, assetPath);
+                }
+            }
+            else
+            {
+                SessionState.EraseString(ActivePreviewSessionKey);
+            }
+        }
+    }
     public static bool IsPreviewActive => ActivePreviewLevel != null;
 
     static LevelSpritePreviewController()
@@ -81,6 +113,7 @@ public static class LevelSpritePreviewController
         ActivePreviewLevel = level;
         SceneView.RepaintAll();
         EditorApplication.QueuePlayerLoopUpdate();
+        UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
         return true;
     }
 

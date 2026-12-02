@@ -35,11 +35,53 @@ public class LevelManager : MonoBehaviour
     public GameObject targetPrefab;
 
     [Header("Block Colors (Matches v1 Architecture)")]
-    public Color block1Color = new Color(0f, 1f, 0.25f, 1f);     // Green
-    public Color block2Color = new Color(1f, 0f, 0.21f, 1f);     // Red
-    public Color block3Color = new Color(0f, 0.39f, 1f, 1f);     // Blue
-    public Color block4Color = new Color(0.99f, 1f, 0f, 1f);     // Yellow
-    public Color wallColor = new Color(0.37f, 0.37f, 0.37f, 1f); // Dark Gray
+    public Color block1Color = new Color(0.09f, 0.80f, 0.34f, 1f); // Emerald Green
+    public Color block2Color = new Color(0.90f, 0.12f, 0.26f, 1f); // Crimson Red
+    public Color block3Color = new Color(0.11f, 0.45f, 0.95f, 1f); // Royal Blue
+    public Color block4Color = new Color(0.98f, 0.75f, 0.08f, 1f); // Warm Gold
+    public Color wallColor = new Color(0.37f, 0.37f, 0.37f, 1f);   // Dark Gray
+
+    [Header("Block Geometry & Padding")]
+    [Tooltip("Size of each block inside a 1x1 grid cell (smaller = larger gap/padding around block; e.g. 0.80 gives 0.10 padding per side)")]
+    [Range(0.30f, 0.98f)]
+    public float blockSize = 0.80f;
+
+    [Tooltip("Corner radius of each block in grid units (0 = sharp square, 0.48 = circle)")]
+    [Range(0f, 0.48f)]
+    public float blockCornerRadius = 0.16f;
+
+    [Tooltip("Subtle 3D satin bevel & highlight strength on block surfaces (0 = pure flat single color, 0.20 = soft tactile bevel)")]
+    [Range(0f, 0.35f)]
+    public float blockBevelStrength = 0f;
+
+    [Tooltip("Show or hide the soft drop shadow beneath blocks")]
+    public bool showBlockShadow = true;
+
+    [Header("Destination Target Geometry & Style")]
+    [Tooltip("Render destination cells as rounded-square outlines (instead of star/dish icons)")]
+    public bool useOutlineTargetStyle = true;
+
+    [Tooltip("If checked, destination blocks automatically match Block Size and Block Corner Radius. Uncheck to set target size & radius separately.")]
+    public bool matchBlockGeometry = true;
+
+    [Tooltip("Size of each destination block inside a 1x1 grid cell (used when Match Block Geometry is unchecked)")]
+    [Range(0.30f, 0.98f)]
+    public float targetSize = 0.80f;
+
+    [Tooltip("Corner radius of each destination block in grid units (used when Match Block Geometry is unchecked)")]
+    [Range(0f, 0.48f)]
+    public float targetCornerRadius = 0.16f;
+
+    [Tooltip("Stroke thickness of the destination block outline in grid units")]
+    [Range(0.01f, 0.20f)]
+    public float targetOutlineThickness = 0.055f;
+
+    [Tooltip("Outline color for destination cells when any block can enter any target")]
+    public Color anyTargetOutlineColor = new Color(1f, 1f, 1f, 0.85f);
+
+    [Tooltip("Soft inner fill opacity inside destination outline blocks")]
+    [Range(0f, 0.50f)]
+    public float targetInnerFillAlpha = 0.05f;
 
     [Header("Board & Obstacle Visibility (Toggle in Inspector)")]
     [Tooltip("Show or hide the frosted glass plate slab")]
@@ -51,10 +93,40 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Show or hide the grid cell center dots")]
     public bool showGridCellFrames = true;
 
+    [Header("Full Screen Dot Canvas")]
+    [Tooltip("Extend the dot grid to seamlessly cover the entire camera screen beyond the puzzle board")]
+    public bool enableFullScreenDotCanvas = true;
+
+    [Tooltip("Number of dots per grid cell axis (2 = 2x2 = 4 dots per cell in equal distance, 1 = 1 center dot)")]
+    [Range(1, 3)]
+    public int dotsPerCellAxis = 2;
+
+    [Tooltip("Base size multiplier for all dots across the screen (e.g. 0.22 = elegant pinpoint dots)")]
+    [Range(0.05f, 0.8f)]
+    public float dotSize = 0.22f;
+
+    [Header("Dot Canvas Colors (Inside & Outside)")]
+    [Tooltip("Color of the dots inside the playable board area")]
+    public Color playableDotColor = new Color(1f, 1f, 1f, 0.95f);
+
+    [Tooltip("Color of all outside ambient canvas dots (default: Dark Black)")]
+    public Color ambientDotColor = new Color(0f, 0f, 0f, 1.0f);
+
+    [Tooltip("Enable smooth radial vignette opacity fading towards the outer screen edges")]
+    public bool useAmbientVignette = false;
+
+    [Tooltip("Maximum opacity multiplier for ambient dots near the board center")]
+    [Range(0.05f, 1.0f)]
+    public float ambientDotMaxAlpha = 1.0f;
+
+    [Tooltip("Minimum opacity multiplier for ambient dots at the outer screen edges")]
+    [Range(0f, 1.0f)]
+    public float ambientDotMinAlpha = 0.50f;
+
     [Tooltip("Show or hide the rounded frame around target star destination cells")]
     public bool showTargetCellFrame = true;
 
-    [Tooltip("Color and brightness/opacity of the grid cell dots and wall cross marks")]
+    [Tooltip("Color and brightness of target cell frames and wall cross marks")]
     public Color gridCellColor = new Color(1f, 1f, 1f, 0.85f);
 
     [Tooltip("Show or hide interior obstacle wall visuals and shadows (mechanics still block movement regardless)")]
@@ -163,6 +235,19 @@ public class LevelManager : MonoBehaviour
     private Block[] spawnedBlocks = new Block[4];
     private Sprite runtimePlayableBorderSprite;
     private Texture2D runtimePlayableBorderTexture;
+    private Sprite runtimeBlockBodySprite;
+    private Texture2D runtimeBlockBodyTexture;
+    private Sprite runtimeTargetOutlineSprite;
+    private Texture2D runtimeTargetOutlineTexture;
+    private Sprite runtimeTargetFillSprite;
+    private Texture2D runtimeTargetFillTexture;
+    private float cachedBlockSize = -1f;
+    private float cachedBlockCornerRadius = -1f;
+    private float cachedBlockBevelStrength = -1f;
+    private float cachedTargetSize = -1f;
+    private float cachedTargetCornerRadius = -1f;
+    private float cachedTargetOutlineThickness = -1f;
+    private bool flatSpritesDirty;
 
     // ──────────────────────────────────────────────
     //  UNITY LIFECYCLE
@@ -175,10 +260,20 @@ public class LevelManager : MonoBehaviour
         CleanAllOrphanedObjects();
     }
 
+    private void Update()
+    {
+        if (flatSpritesDirty)
+        {
+            flatSpritesDirty = false;
+            RefreshFlatBlockAndTargetVisuals(rebuildSprites: true);
+        }
+    }
+
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
         ReleaseRuntimeBorderResources();
+        ReleaseRuntimeFlatStyleResources();
     }
 
     // ──────────────────────────────────────────────
@@ -313,6 +408,58 @@ public class LevelManager : MonoBehaviour
         return independentWalls;
     }
 
+    /// <summary>
+    /// Returns all wall positions that touch the outer boundary of the grid or are
+    /// orthogonally connected to the boundary (i.e. outer cutouts outside the playable area border).
+    /// </summary>
+    public static HashSet<Vector2Int> GetOutlineWallPositions(LevelData level)
+    {
+        HashSet<Vector2Int> outlineWalls = new HashSet<Vector2Int>();
+        if (level == null || level.wallPositions == null || level.wallPositions.Length == 0)
+            return outlineWalls;
+
+        int w = level.gridWidth;
+        int h = level.gridHeight;
+        if (w <= 0 || h <= 0) return outlineWalls;
+
+        HashSet<Vector2Int> allWalls = new HashSet<Vector2Int>();
+        foreach (Vector2Int p in level.wallPositions)
+        {
+            if (p.x >= 0 && p.x < w && p.y >= 0 && p.y < h)
+            {
+                allWalls.Add(p);
+            }
+        }
+
+        Queue<Vector2Int> queue = new Queue<Vector2Int>();
+        foreach (Vector2Int wall in allWalls)
+        {
+            if (wall.x == 0 || wall.x == w - 1 || wall.y == 0 || wall.y == h - 1)
+            {
+                if (outlineWalls.Add(wall))
+                {
+                    queue.Enqueue(wall);
+                }
+            }
+        }
+
+        Vector2Int[] dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+        while (queue.Count > 0)
+        {
+            Vector2Int current = queue.Dequeue();
+            for (int i = 0; i < dirs.Length; i++)
+            {
+                Vector2Int neighbor = current + dirs[i];
+                if (allWalls.Contains(neighbor) && outlineWalls.Add(neighbor))
+                {
+                    queue.Enqueue(neighbor);
+                }
+            }
+        }
+
+        return outlineWalls;
+    }
+
     // ──────────────────────────────────────────────
     //  PRIVATE SPAWNING LOGIC
     // ──────────────────────────────────────────────
@@ -325,32 +472,52 @@ public class LevelManager : MonoBehaviour
     {
         gridDots = null;
         ReleaseRuntimeBorderResources();
+        ReleaseRuntimeFlatStyleResources();
         CleanAllOrphanedObjects();
+    }
+
+    private static void DestroyRuntimeAsset(Object asset)
+    {
+        if (asset == null) return;
+#if UNITY_EDITOR
+        if (!Application.isPlaying) DestroyImmediate(asset);
+        else Destroy(asset);
+#else
+        Destroy(asset);
+#endif
     }
 
     private void ReleaseRuntimeBorderResources()
     {
-        if (runtimePlayableBorderSprite != null)
-        {
-#if UNITY_EDITOR
-            if (!Application.isPlaying) DestroyImmediate(runtimePlayableBorderSprite);
-            else Destroy(runtimePlayableBorderSprite);
-#else
-            Destroy(runtimePlayableBorderSprite);
-#endif
-            runtimePlayableBorderSprite = null;
-        }
+        DestroyRuntimeAsset(runtimePlayableBorderSprite);
+        runtimePlayableBorderSprite = null;
+        DestroyRuntimeAsset(runtimePlayableBorderTexture);
+        runtimePlayableBorderTexture = null;
+    }
 
-        if (runtimePlayableBorderTexture != null)
-        {
-#if UNITY_EDITOR
-            if (!Application.isPlaying) DestroyImmediate(runtimePlayableBorderTexture);
-            else Destroy(runtimePlayableBorderTexture);
-#else
-            Destroy(runtimePlayableBorderTexture);
-#endif
-            runtimePlayableBorderTexture = null;
-        }
+    private void ReleaseRuntimeFlatStyleResources()
+    {
+        DestroyRuntimeAsset(runtimeBlockBodySprite);
+        runtimeBlockBodySprite = null;
+        DestroyRuntimeAsset(runtimeBlockBodyTexture);
+        runtimeBlockBodyTexture = null;
+
+        DestroyRuntimeAsset(runtimeTargetOutlineSprite);
+        runtimeTargetOutlineSprite = null;
+        DestroyRuntimeAsset(runtimeTargetOutlineTexture);
+        runtimeTargetOutlineTexture = null;
+
+        DestroyRuntimeAsset(runtimeTargetFillSprite);
+        runtimeTargetFillSprite = null;
+        DestroyRuntimeAsset(runtimeTargetFillTexture);
+        runtimeTargetFillTexture = null;
+
+        cachedBlockSize = -1f;
+        cachedBlockCornerRadius = -1f;
+        cachedBlockBevelStrength = -1f;
+        cachedTargetSize = -1f;
+        cachedTargetCornerRadius = -1f;
+        cachedTargetOutlineThickness = -1f;
     }
 
     private void CleanAllOrphanedObjects()
@@ -401,7 +568,7 @@ public class LevelManager : MonoBehaviour
             {
                 if (go == null || go == gameObject) continue;
                 string n = go.name;
-                if (n == "PuzzleBoard" || n.StartsWith("Target_") || n.StartsWith("TargetCellFrame_") || n.StartsWith("Block_") || n.StartsWith("Wall_") || n.StartsWith("WallCross_") || n.StartsWith("GridCell_"))
+                if (n == "PuzzleBoard" || n.StartsWith("Target_") || n.StartsWith("TargetCellFrame_") || n.StartsWith("Block_") || n.StartsWith("Wall_") || n.StartsWith("WallCross_") || n.StartsWith("GridCell_") || n.StartsWith("AmbientDot_") || n.StartsWith("AmbientCell_"))
                 {
                     SafeDestroy(go);
                 }
@@ -420,6 +587,42 @@ public class LevelManager : MonoBehaviour
 #else
         Destroy(obj);
 #endif
+    }
+
+    /// <summary>
+    /// Spawns ambient background canvas dots for a given cell with radial vignette dimming.
+    /// Used for cells outside the board and for outer cutout walls to ensure a continuous seamless canvas.
+    /// </summary>
+    private void SpawnAmbientDots(Vector3 cellPos, Transform parent, Vector3 boardCenter, float maxVignetteDist, Vector3[] subOffsets, Sprite dotSprite, int x, int y)
+    {
+        Color dotColor = ambientDotColor;
+
+        if (useAmbientVignette)
+        {
+            float dist = Vector2.Distance(cellPos, boardCenter);
+            float t = Mathf.Clamp01(dist / maxVignetteDist);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+            float alphaMult = Mathf.Lerp(ambientDotMaxAlpha, ambientDotMinAlpha, smoothT);
+            dotColor.a = ambientDotColor.a * alphaMult;
+        }
+
+        GameObject ambientCellObj = new GameObject($"AmbientCell_{x}_{y}");
+        ambientCellObj.transform.SetParent(parent, false);
+        ambientCellObj.transform.position = cellPos;
+        ambientCellObj.transform.localScale = Vector3.one;
+
+        for (int s = 0; s < subOffsets.Length; s++)
+        {
+            GameObject subDot = new GameObject($"Dot_{s}");
+            subDot.transform.SetParent(ambientCellObj.transform, false);
+            subDot.transform.localPosition = subOffsets[s];
+            subDot.transform.localScale = Vector3.one * dotSize;
+
+            SpriteRenderer ambientDotSr = subDot.AddComponent<SpriteRenderer>();
+            ambientDotSr.sprite = dotSprite;
+            ambientDotSr.color = dotColor;
+            ambientDotSr.sortingOrder = -8;
+        }
     }
 
     /// <summary>
@@ -465,69 +668,152 @@ public class LevelManager : MonoBehaviour
         plateObj.SetActive(showFrostedGlassBoard);
 
         // 3. Grid Cell Dots & Target Star Cell Frames:
-        //    - Regular playable cells: center dot only (no frame)
-        //    - Target star cells: rounded target frame (no dot; destination star sits inside)
+        //    - Playable area cells: interactive center dot (breathes when blocks move overhead) or target frame
+        //    - Ambient canvas cells (outside board + outer cutout walls): dimmed dots with radial vignette falloff covering full screen
         Sprite cellDotSprite = GetGridCellDotSprite();
         Sprite targetFrameSprite = GetTargetCellFrameSprite();
 
         gridDots = new GridCellDot[level.gridWidth, level.gridHeight];
+        HashSet<Vector2Int> outlineWalls = GetOutlineWallPositions(level);
 
         if (cellDotSprite != null || targetFrameSprite != null)
         {
-            for (int y = 0; y < level.gridHeight; y++)
+            int minX = 0;
+            int maxX = level.gridWidth - 1;
+            int minY = 0;
+            int maxY = level.gridHeight - 1;
+
+            Camera cam = Camera.main;
+            if (cam == null) cam = FindFirstObjectByType<Camera>();
+
+            if (enableFullScreenDotCanvas && cam != null && grid != null)
             {
-                for (int x = 0; x < level.gridWidth; x++)
+                float camHeight = 2f * cam.orthographicSize;
+                float camWidth = camHeight * cam.aspect;
+                Vector3 camCenter = cam.transform.position;
+
+                Vector3 screenBottomLeft = camCenter - new Vector3(camWidth * 0.5f, camHeight * 0.5f, 0f);
+                Vector3 screenTopRight = camCenter + new Vector3(camWidth * 0.5f, camHeight * 0.5f, 0f);
+
+                Vector2Int gridBottomLeft = grid.WorldToGrid(screenBottomLeft);
+                Vector2Int gridTopRight = grid.WorldToGrid(screenTopRight);
+
+                minX = Mathf.Min(0, gridBottomLeft.x - 1);
+                maxX = Mathf.Max(level.gridWidth - 1, gridTopRight.x + 1);
+                minY = Mathf.Min(0, gridBottomLeft.y - 1);
+                maxY = Mathf.Max(level.gridHeight - 1, gridTopRight.y + 1);
+            }
+
+            Vector3 boardCenter = grid != null 
+                ? grid.GridToWorld(new Vector2Int(level.gridWidth / 2, level.gridHeight / 2)) 
+                : Vector3.zero;
+
+            float maxVignetteDist = 10f;
+            if (grid != null)
+            {
+                float d1 = Vector2.Distance(boardCenter, grid.GridToWorld(new Vector2Int(minX, minY)));
+                float d2 = Vector2.Distance(boardCenter, grid.GridToWorld(new Vector2Int(maxX, maxY)));
+                maxVignetteDist = Mathf.Max(d1, d2);
+                if (maxVignetteDist <= 0.001f) maxVignetteDist = 10f;
+            }
+
+            // Calculate equal-distance sub-offsets for dots inside each 1x1 grid cell
+            // (e.g. n=2 creates 4 dots at +/-0.25, giving exactly 0.5 unit equal spacing across the entire screen)
+            int n = Mathf.Max(1, dotsPerCellAxis);
+            Vector3[] subOffsets = new Vector3[n * n];
+            int subIdx = 0;
+            for (int iy = 0; iy < n; iy++)
+            {
+                float offY = (n > 1) ? -0.5f + (iy + 0.5f) / n : 0f;
+                for (int ix = 0; ix < n; ix++)
+                {
+                    float offX = (n > 1) ? -0.5f + (ix + 0.5f) / n : 0f;
+                    subOffsets[subIdx++] = new Vector3(offX, offY, 0f);
+                }
+            }
+
+            for (int y = minY; y <= maxY; y++)
+            {
+                for (int x = minX; x <= maxX; x++)
                 {
                     Vector2Int pos = new Vector2Int(x, y);
-
-                    // Skip wall positions
-                    if ((grid != null && grid.IsWall(pos)) || 
-                        (level.wallPositions != null && System.Array.Exists(level.wallPositions, p => p == pos)))
-                    {
-                        continue;
-                    }
-
-                    bool isTarget = level.blockTargetPositions != null && System.Array.Exists(level.blockTargetPositions, p => p == pos);
                     Vector3 cellPos = grid.GridToWorld(pos);
+                    bool isInsideLevel = (x >= 0 && x < level.gridWidth && y >= 0 && y < level.gridHeight);
 
-                    if (isTarget)
+                    if (isInsideLevel)
                     {
-                        if (targetFrameSprite != null)
-                        {
-                            GameObject frameObj = new GameObject($"TargetCellFrame_{x}_{y}");
-                            frameObj.transform.SetParent(boardObj.transform, false);
-                            frameObj.transform.position = cellPos;
-                            frameObj.transform.localScale = Vector3.one;
+                        // Check if wall position
+                        bool isWall = (grid != null && grid.IsWall(pos)) || 
+                            (level.wallPositions != null && System.Array.Exists(level.wallPositions, p => p == pos));
 
-                            SpriteRenderer frameSr = frameObj.AddComponent<SpriteRenderer>();
-                            frameSr.sprite = targetFrameSprite;
-                            frameSr.color = gridCellColor;
-                            frameSr.sortingOrder = -7;
-                            frameObj.SetActive(showTargetCellFrame);
+                        if (isWall)
+                        {
+                            // If this wall touches the outer border (cutout outside the playable border),
+                            // fill it with ambient canvas dots so there are zero holes in the background canvas!
+                            if (enableFullScreenDotCanvas && cellDotSprite != null && outlineWalls.Contains(pos))
+                            {
+                                SpawnAmbientDots(cellPos, boardObj.transform, boardCenter, maxVignetteDist, subOffsets, cellDotSprite, x, y);
+                            }
+                            continue;
+                        }
+
+                        bool isTarget = level.blockTargetPositions != null && System.Array.Exists(level.blockTargetPositions, p => p == pos);
+
+                        if (isTarget)
+                        {
+                            if (!useOutlineTargetStyle && targetFrameSprite != null)
+                            {
+                                GameObject frameObj = new GameObject($"TargetCellFrame_{x}_{y}");
+                                frameObj.transform.SetParent(boardObj.transform, false);
+                                frameObj.transform.position = cellPos;
+                                frameObj.transform.localScale = Vector3.one;
+
+                                SpriteRenderer frameSr = frameObj.AddComponent<SpriteRenderer>();
+                                frameSr.sprite = targetFrameSprite;
+                                frameSr.color = gridCellColor;
+                                frameSr.sortingOrder = -7;
+                                frameObj.SetActive(showTargetCellFrame);
+                            }
+                        }
+                        else if (cellDotSprite != null)
+                        {
+                            GameObject cellObj = new GameObject($"GridCell_{x}_{y}");
+                            cellObj.transform.SetParent(boardObj.transform, false);
+                            cellObj.transform.position = cellPos;
+                            cellObj.transform.localScale = Vector3.one;
+
+                            Transform[] childDots = new Transform[subOffsets.Length];
+                            for (int s = 0; s < subOffsets.Length; s++)
+                            {
+                                GameObject subDot = new GameObject($"Dot_{s}");
+                                subDot.transform.SetParent(cellObj.transform, false);
+                                subDot.transform.localPosition = subOffsets[s];
+                                subDot.transform.localScale = Vector3.one * dotSize;
+
+                                SpriteRenderer subSr = subDot.AddComponent<SpriteRenderer>();
+                                subSr.sprite = cellDotSprite;
+                                subSr.color = playableDotColor;
+                                subSr.sortingOrder = -7;
+                                childDots[s] = subDot.transform;
+                            }
+
+                            cellObj.SetActive(showGridCellFrames);
+
+                            if (animateGridDotsOnBlockSlide)
+                            {
+                                GridCellDot dot = cellObj.AddComponent<GridCellDot>();
+                                dot.SetChildDots(childDots, dotSize);
+                                dot.shrinkScale = dotShrinkScale;
+                                dot.shrinkDuration = dotShrinkDuration;
+                                dot.recoverDuration = dotRecoverDuration;
+                                dot.overshoot = dotOvershoot;
+                                gridDots[x, y] = dot;
+                            }
                         }
                     }
-                    else if (cellDotSprite != null)
+                    else if (enableFullScreenDotCanvas && cellDotSprite != null)
                     {
-                        GameObject cellObj = new GameObject($"GridCell_{x}_{y}");
-                        cellObj.transform.SetParent(boardObj.transform, false);
-                        cellObj.transform.position = cellPos;
-                        cellObj.transform.localScale = Vector3.one;
-
-                        SpriteRenderer cellSr = cellObj.AddComponent<SpriteRenderer>();
-                        cellSr.sprite = cellDotSprite;
-                        cellSr.color = gridCellColor;
-                        cellSr.sortingOrder = -7;
-                        cellObj.SetActive(showGridCellFrames);
-
-                        if (animateGridDotsOnBlockSlide)
-                        {
-                            GridCellDot dot = cellObj.AddComponent<GridCellDot>();
-                            dot.shrinkScale = dotShrinkScale;
-                            dot.shrinkDuration = dotShrinkDuration;
-                            dot.recoverDuration = dotRecoverDuration;
-                            dot.overshoot = dotOvershoot;
-                            gridDots[x, y] = dot;
-                        }
+                        SpawnAmbientDots(cellPos, boardObj.transform, boardCenter, maxVignetteDist, subOffsets, cellDotSprite, x, y);
                     }
                 }
             }
@@ -777,7 +1063,7 @@ public class LevelManager : MonoBehaviour
                 if (minDistSq < reachSq)
                 {
                     float dist = Mathf.Sqrt(minDistSq);
-                    float alpha = 1f - Mathf.SmoothStep(halfThickness - aa, halfThickness + aa, dist);
+                    float alpha = 1f - SmoothStepRange(halfThickness - aa, halfThickness + aa, dist);
                     byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(alpha * 255f), 0, 255);
                     pixels[rowOffset + px] = new Color32(255, 255, 255, a);
                 }
@@ -828,8 +1114,34 @@ public class LevelManager : MonoBehaviour
                         if (child.name.StartsWith("GridCell_"))
                         {
                             child.gameObject.SetActive(showGridCellFrames);
-                            SpriteRenderer sr = child.GetComponent<SpriteRenderer>();
-                            if (sr != null) sr.color = gridCellColor;
+                            for (int d = 0; d < child.childCount; d++)
+                            {
+                                SpriteRenderer subSr = child.GetChild(d).GetComponent<SpriteRenderer>();
+                                if (subSr != null) subSr.color = playableDotColor;
+                            }
+                        }
+                        else if (child.name.StartsWith("AmbientCell_"))
+                        {
+                            child.gameObject.SetActive(enableFullScreenDotCanvas);
+                            for (int d = 0; d < child.childCount; d++)
+                            {
+                                SpriteRenderer subSr = child.GetChild(d).GetComponent<SpriteRenderer>();
+                                if (subSr != null)
+                                {
+                                    Color c = ambientDotColor;
+                                    if (useAmbientVignette && CurrentLevelData != null)
+                                    {
+                                        Vector3 bCenter = new Vector3((CurrentLevelData.gridWidth - 1) * 0.5f, -(CurrentLevelData.gridHeight - 1) * 0.5f, 0f);
+                                        float maxDist = Mathf.Max(CurrentLevelData.gridWidth, CurrentLevelData.gridHeight) * 1.5f;
+                                        float dist = Vector2.Distance(child.position, bCenter);
+                                        float t = Mathf.Clamp01(dist / maxDist);
+                                        float smoothT = Mathf.SmoothStep(0f, 1f, t);
+                                        float alphaMult = Mathf.Lerp(ambientDotMaxAlpha, ambientDotMinAlpha, smoothT);
+                                        c.a = ambientDotColor.a * alphaMult;
+                                    }
+                                    subSr.color = c;
+                                }
+                            }
                         }
                         else if (child.name.StartsWith("TargetCellFrame_"))
                         {
@@ -860,6 +1172,9 @@ public class LevelManager : MonoBehaviour
                     }
                 }
             }
+
+            RefreshFlatBlockAndTargetVisuals(rebuildSprites: false);
+            flatSpritesDirty = true;
         }
     }
 #endif
@@ -980,7 +1295,7 @@ public class LevelManager : MonoBehaviour
             {
                 float nx = (x + 0.5f) / size - 0.5f;
                 float dist = Mathf.Sqrt(nx * nx + ny * ny);
-                float alpha = 1f - Mathf.SmoothStep(radius - feather, radius + feather, dist);
+                float alpha = 1f - SmoothStepRange(radius - feather, radius + feather, dist);
                 byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(alpha * 255f), 0, 255);
                 pixels[y * size + x] = new Color32(255, 255, 255, a);
             }
@@ -1059,7 +1374,7 @@ public class LevelManager : MonoBehaviour
                 float d2 = DistanceToSegment(p, a2, b2);
                 float dist = Mathf.Min(d1, d2);
 
-                float alpha = 1f - Mathf.SmoothStep(halfThickness - aa, halfThickness + aa, dist);
+                float alpha = 1f - SmoothStepRange(halfThickness - aa, halfThickness + aa, dist);
                 pixels[y * size + x] = new Color(1f, 1f, 1f, alpha);
             }
         }
@@ -1258,6 +1573,282 @@ public class LevelManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Ensures crisp procedural SDF sprites exist for padded, rounded blocks and matching outlined destination cells.
+    /// </summary>
+    private void EnsureFlatStyleSprites(bool forceRebuild = false)
+    {
+        float size = Mathf.Clamp(blockSize, 0.25f, 0.98f);
+        float cornerR = Mathf.Clamp(blockCornerRadius, 0f, size * 0.495f);
+
+        float tSize = Mathf.Clamp(matchBlockGeometry ? blockSize : targetSize, 0.25f, 0.98f);
+        float tCornerR = Mathf.Clamp(matchBlockGeometry ? blockCornerRadius : targetCornerRadius, 0f, tSize * 0.495f);
+
+        float outlineThick = Mathf.Clamp(targetOutlineThickness, 0.01f, tSize * 0.40f);
+        float fillSize = Mathf.Max(0.10f, tSize - outlineThick);
+        float fillRadius = Mathf.Max(0f, tCornerR - outlineThick * 0.5f);
+
+        bool paramsMatch =
+            Mathf.Approximately(cachedBlockSize, size) &&
+            Mathf.Approximately(cachedBlockCornerRadius, cornerR) &&
+            Mathf.Approximately(cachedBlockBevelStrength, blockBevelStrength) &&
+            Mathf.Approximately(cachedTargetSize, tSize) &&
+            Mathf.Approximately(cachedTargetCornerRadius, tCornerR) &&
+            Mathf.Approximately(cachedTargetOutlineThickness, outlineThick);
+
+        if (!forceRebuild &&
+            paramsMatch &&
+            runtimeBlockBodySprite != null &&
+            runtimeTargetOutlineSprite != null &&
+            runtimeTargetFillSprite != null)
+        {
+            return;
+        }
+
+        ReleaseRuntimeFlatStyleResources();
+
+        runtimeBlockBodySprite = CreateRoundedShapeSprite(size, cornerR, 0f, blockBevelStrength, out runtimeBlockBodyTexture);
+        runtimeTargetOutlineSprite = CreateRoundedShapeSprite(tSize, tCornerR, outlineThick, 0f, out runtimeTargetOutlineTexture);
+        runtimeTargetFillSprite = CreateRoundedShapeSprite(fillSize, fillRadius, 0f, 0f, out runtimeTargetFillTexture);
+
+        cachedBlockSize = size;
+        cachedBlockCornerRadius = cornerR;
+        cachedBlockBevelStrength = blockBevelStrength;
+        cachedTargetSize = tSize;
+        cachedTargetCornerRadius = tCornerR;
+        cachedTargetOutlineThickness = outlineThick;
+    }
+
+    /// <summary>
+    /// GLSL-style Hermite smoothstep interpolation across [edge0, edge1] for input value x.
+    /// (Unity's Mathf.SmoothStep(from, to, t) expects t in [0, 1], not an arbitrary value x.)
+    /// </summary>
+    private static float SmoothStepRange(float edge0, float edge1, float x)
+    {
+        float t = Mathf.Clamp01((x - edge0) / (edge1 - edge0));
+        return t * t * (3f - 2f * t);
+    }
+
+    /// <summary>
+    /// Creates a high-res anti-aliased rounded square sprite (filled with optional 3D satin bevel
+    /// when strokeThickness &lt;= 0, or inner-aligned outline when strokeThickness &gt; 0) centered in a 1x1 cell.
+    /// </summary>
+    private static Sprite CreateRoundedShapeSprite(float sizeUnits, float cornerRadiusUnits, float strokeThicknessUnits, float bevelStrength, out Texture2D createdTexture)
+    {
+        const int texSize = 256;
+        Texture2D tex = new Texture2D(texSize, texSize, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Bilinear;
+        tex.wrapMode = TextureWrapMode.Clamp;
+
+        Color32[] pixels = new Color32[texSize * texSize];
+        float halfSize = Mathf.Clamp(sizeUnits * 0.5f, 0.05f, 0.49f);
+        float r = Mathf.Clamp(cornerRadiusUnits, 0f, halfSize - 0.005f);
+        float innerBox = halfSize - r;
+        float aa = 1.5f / texSize;
+        bool isOutline = strokeThicknessUnits > 0.0001f;
+        float stroke = Mathf.Clamp(strokeThicknessUnits, 0f, halfSize - 0.01f);
+        float bevel = Mathf.Clamp01(bevelStrength);
+
+        for (int y = 0; y < texSize; y++)
+        {
+            float sy = (y + 0.5f) / texSize - 0.5f;
+            float ny = Mathf.Abs(sy);
+            float normY = sy / halfSize;
+            int rowOffset = y * texSize;
+
+            for (int x = 0; x < texSize; x++)
+            {
+                float sx = (x + 0.5f) / texSize - 0.5f;
+                float nx = Mathf.Abs(sx);
+                float normX = sx / halfSize;
+
+                float qx = nx - innerBox;
+                float qy = ny - innerBox;
+                float outDist = Mathf.Sqrt(Mathf.Max(qx, 0f) * Mathf.Max(qx, 0f) + Mathf.Max(qy, 0f) * Mathf.Max(qy, 0f));
+                float inDist = Mathf.Min(Mathf.Max(qx, qy), 0f);
+                float sdf = outDist + inDist - r;
+
+                float alpha = 1f - SmoothStepRange(-aa, aa, sdf);
+                if (isOutline && alpha > 0f)
+                {
+                    alpha *= SmoothStepRange(-stroke - aa, -stroke + aa, sdf);
+                }
+
+                byte rgb = 255;
+                if (!isOutline && bevel > 0.001f && alpha > 0f)
+                {
+                    // Smooth directional satin gradient + continuous rim bevel (zero mid-edge seam)
+                    float vertT = Mathf.Clamp01((normY - normX * 0.20f + 1.20f) / 2.40f);
+                    float light = Mathf.Lerp(1f - bevel * 0.65f, 1f, vertT);
+                    float rimProximity = 1f - SmoothStepRange(0f, 0.05f, -sdf);
+                    float topWeight = SmoothStepRange(-0.20f, 0.70f, normY);
+                    float bottomWeight = SmoothStepRange(0.20f, -0.70f, normY);
+                    light = Mathf.Lerp(light, 1f, rimProximity * 0.55f * topWeight);
+                    light -= rimProximity * bevel * 0.45f * bottomWeight;
+                    rgb = (byte)Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(light) * 255f), 0, 255);
+                }
+
+                byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(alpha * 255f), 0, 255);
+                pixels[rowOffset + x] = new Color32(rgb, rgb, rgb, a);
+            }
+        }
+
+        tex.SetPixels32(pixels);
+        tex.Apply(false, true);
+        tex.hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild;
+        createdTexture = tex;
+
+        Sprite sp = Sprite.Create(
+            tex,
+            new Rect(0, 0, texSize, texSize),
+            new Vector2(0.5f, 0.5f),
+            texSize
+        );
+        sp.hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild;
+        return sp;
+    }
+
+    /// <summary>
+    /// Refreshes all currently spawned blocks and destination target visuals (used on live Inspector edits).
+    /// </summary>
+    private void RefreshFlatBlockAndTargetVisuals(bool rebuildSprites)
+    {
+        EnsureFlatStyleSprites(rebuildSprites);
+
+        if (spawnedBlocks != null)
+        {
+            for (int i = 0; i < spawnedBlocks.Length; i++)
+            {
+                if (spawnedBlocks[i] != null)
+                {
+                    ApplyBlockVisuals(spawnedBlocks[i].gameObject, i);
+                }
+            }
+        }
+
+        if (spawnedTargets != null)
+        {
+            for (int i = 0; i < spawnedTargets.Count; i++)
+            {
+                if (spawnedTargets[i] != null)
+                {
+                    ApplyTargetVisuals(spawnedTargets[i], i, CurrentLevelData);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Configures the padded, rounded, shaded block sprite and matching proportional shadow on a block instance.
+    /// </summary>
+    private void ApplyBlockVisuals(GameObject blockObj, int blockIndex)
+    {
+        Color[] colors = { block1Color, block2Color, block3Color, block4Color };
+        Color blockColor = colors[Mathf.Clamp(blockIndex, 0, colors.Length - 1)];
+
+        EnsureFlatStyleSprites();
+
+        // Remove/hide any legacy outer frame child if present
+        Transform legacyFrame = blockObj.transform.Find("BlockFrame");
+        if (legacyFrame != null) legacyFrame.gameObject.SetActive(false);
+
+        SpriteRenderer sr = blockObj.GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            sr.sprite = runtimeBlockBodySprite;
+            blockColor.a = 1f;
+            sr.color = blockColor;
+            sr.sortingOrder = 0;
+        }
+
+        Transform shadowTr = blockObj.transform.Find("Shadow");
+        if (shadowTr != null)
+        {
+            shadowTr.gameObject.SetActive(showBlockShadow);
+            shadowTr.localPosition = new Vector3(blockShadowOffset.x, blockShadowOffset.y, 0f);
+            shadowTr.localScale = Vector3.one * Mathf.Clamp(blockSize * 1.05f, 0.3f, 1.02f);
+        }
+    }
+
+    /// <summary>
+    /// Configures the visual layers (rounded colored outline + soft fill, or fallback dish icon) on a destination target.
+    /// </summary>
+    private void ApplyTargetVisuals(GameObject targetObj, int targetIndex, LevelData level)
+    {
+        Color[] exactColors = { block1Color, block2Color, block3Color, block4Color };
+        SpriteRenderer sr = targetObj.GetComponentInChildren<SpriteRenderer>();
+        Transform fillTr = targetObj.transform.Find("TargetInnerFill");
+
+        if (useOutlineTargetStyle)
+        {
+            EnsureFlatStyleSprites();
+
+            bool exactMatch = level != null && level.requireExactTargetMatch;
+            Color outlineColor = exactMatch
+                ? exactColors[Mathf.Clamp(targetIndex, 0, exactColors.Length - 1)]
+                : anyTargetOutlineColor;
+
+            if (exactMatch)
+            {
+                outlineColor.a = 1f;
+            }
+
+            if (sr != null)
+            {
+                sr.sprite = runtimeTargetOutlineSprite;
+                sr.color = outlineColor;
+                sr.sortingOrder = -5;
+            }
+
+            if (fillTr == null)
+            {
+                GameObject fillObj = new GameObject("TargetInnerFill");
+                fillObj.transform.SetParent(targetObj.transform, false);
+                fillObj.transform.localPosition = Vector3.zero;
+                fillObj.transform.localScale = Vector3.one;
+                fillTr = fillObj.transform;
+                fillObj.AddComponent<SpriteRenderer>();
+            }
+
+            fillTr.gameObject.SetActive(targetInnerFillAlpha > 0.001f);
+            SpriteRenderer fillSr = fillTr.GetComponent<SpriteRenderer>();
+            if (fillSr != null)
+            {
+                fillSr.sprite = runtimeTargetFillSprite;
+                Color fillColor = outlineColor;
+                fillColor.a = outlineColor.a * targetInnerFillAlpha;
+                fillSr.color = fillColor;
+                fillSr.sortingOrder = -6;
+            }
+        }
+        else
+        {
+            if (fillTr != null) fillTr.gameObject.SetActive(false);
+
+            if (sr != null)
+            {
+                Sprite dishSprite = GetTargetDishSprite();
+                if (dishSprite != null)
+                {
+                    sr.sprite = dishSprite;
+                }
+
+                sr.sortingOrder = -5;
+
+                if (level != null && level.requireExactTargetMatch)
+                {
+                    Color c = exactColors[Mathf.Clamp(targetIndex, 0, exactColors.Length - 1)];
+                    c.a = 0.80f;
+                    sr.color = c;
+                }
+                else
+                {
+                    sr.color = Color.white;
+                }
+            }
+        }
+    }
+
+    /// <summary>
     /// Spawns the 4 player blocks at their starting positions.
     /// </summary>
     private void SpawnBlocks(LevelData level, GridSystem grid)
@@ -1267,8 +1858,6 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: Block Prefab is not assigned!");
             return;
         }
-
-        Color[] colors = { block1Color, block2Color, block3Color, block4Color };
 
         for (int i = 0; i < 4; i++)
         {
@@ -1288,27 +1877,9 @@ public class LevelManager : MonoBehaviour
             {
                 block.slideSpeed = blockSlideSpeed;
             }
-            
+
             // Initial snap to ensure it starts exactly on the grid
             block.TeleportToGrid(gridPos, grid);
-
-            // Setup the acrylic gem sprite (glossy rounded acrylic cube)
-            SpriteRenderer sr = blockObj.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null) 
-            {
-                Sprite gem = GetGemSprite(i);
-                if (gem != null)
-                {
-                    sr.sprite = gem;
-                    sr.color = Color.white;
-                }
-                else
-                {
-                    Color c = colors[i];
-                    c.a = 1f;
-                    sr.color = c;
-                }
-            }
 
             // Tinted translucent colored shadow matching reference design - soft, visible & diffused
             Color[] shadowColors = {
@@ -1327,7 +1898,9 @@ public class LevelManager : MonoBehaviour
             SpriteRenderer shadowSr = shadowObj.AddComponent<SpriteRenderer>();
             shadowSr.sprite = GetBlockShadowSprite();
             shadowSr.color = shadowColors[i];
-            shadowSr.sortingOrder = -2; // Behind block (0), above targets (-5) and puzzle plate (-9)
+            shadowSr.sortingOrder = -2; // Behind block (0) and frame (-1), above targets (-5) and puzzle plate (-9)
+
+            ApplyBlockVisuals(blockObj, i);
 
             spawnedBlocks[i] = block;
         }
@@ -1335,7 +1908,7 @@ public class LevelManager : MonoBehaviour
 
     /// <summary>
     /// Spawns un-collidable visual indicators for the target positions.
-    /// Colored light gray if any block can go there, or specific lighter colors if exact match is required.
+    /// Renders as rounded-square colored outlines by default, or fallback dish icons.
     /// </summary>
     private void SpawnTargets(LevelData level, GridSystem grid)
     {
@@ -1344,11 +1917,6 @@ public class LevelManager : MonoBehaviour
             Debug.LogError("LevelManager: Target Prefab is not assigned!");
             return;
         }
-
-        Color[] exactColors = { block1Color, block2Color, block3Color, block4Color };
-        
-        // Since background is white, use a darker gray for "any target" so it stands out
-        Color anyColor = new Color(0.3f, 0.3f, 0.3f, 0.6f); 
 
         for (int i = 0; i < 4; i++)
         {
@@ -1359,31 +1927,7 @@ public class LevelManager : MonoBehaviour
             GameObject targetObj = Instantiate(targetPrefab, worldPos, Quaternion.identity, transform);
             targetObj.name = $"Target_0{i + 1}";
 
-            SpriteRenderer sr = targetObj.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null)
-            {
-                Sprite dishSprite = GetTargetDishSprite();
-                if (dishSprite != null)
-                {
-                    sr.sprite = dishSprite;
-                }
-
-                // Place target visuals slightly behind blocks (-2 is shadow, -5 is target, -7 is grid, -8 is plate)
-                sr.sortingOrder = -5;
-
-                if (level.requireExactTargetMatch)
-                {
-                    // Exact match: matching color, but slightly transparent
-                    Color c = exactColors[i];
-                    c.a = 0.80f;
-                    sr.color = c;
-                }
-                else
-                {
-                    // Any block: pure white frosted dish with baked inner depression shading
-                    sr.color = Color.white;
-                }
-            }
+            ApplyTargetVisuals(targetObj, i, level);
 
             spawnedTargets.Add(targetObj);
         }

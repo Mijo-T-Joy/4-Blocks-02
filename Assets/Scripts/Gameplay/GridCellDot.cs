@@ -17,6 +17,9 @@ public class GridCellDot : MonoBehaviour
     // ──────────────────────────────────────────────
 
     [Header("Breathing Animation")]
+    [Tooltip("Optional child dot transforms to animate in-place. If empty, animates this transform.")]
+    public Transform[] childDots;
+
     [Tooltip("Target scale multiplier when fully compressed by a block (e.g. 0.25 = 25% of original size)")]
     [Range(0.05f, 0.8f)]
     public float shrinkScale = 0.25f;
@@ -35,6 +38,7 @@ public class GridCellDot : MonoBehaviour
     // ──────────────────────────────────────────────
 
     private Vector3 originalScale = Vector3.one;
+    private bool hasCustomOriginalScale = false;
     private Coroutine breatheCoroutine;
 
     // ──────────────────────────────────────────────
@@ -43,12 +47,48 @@ public class GridCellDot : MonoBehaviour
 
     private void Awake()
     {
-        originalScale = transform.localScale;
+        // If childDots were already assigned before Awake (e.g. in prefab), capture their scale
+        if (!hasCustomOriginalScale)
+        {
+            CaptureOriginalScale();
+        }
+    }
+
+    private void Start()
+    {
+        if (!hasCustomOriginalScale)
+        {
+            CaptureOriginalScale();
+        }
     }
 
     // ──────────────────────────────────────────────
     //  PUBLIC METHODS
     // ──────────────────────────────────────────────
+
+    /// <summary>
+    /// Explicitly initializes child dots and their rest scale.
+    /// Prevents premature default scale caching during AddComponent.
+    /// </summary>
+    public void SetChildDots(Transform[] dots, float baseScale)
+    {
+        childDots = dots;
+        originalScale = Vector3.one * baseScale;
+        hasCustomOriginalScale = true;
+    }
+
+    private void CaptureOriginalScale()
+    {
+        if (childDots != null && childDots.Length > 0 && childDots[0] != null)
+        {
+            originalScale = childDots[0].localScale;
+            hasCustomOriginalScale = true;
+        }
+        else
+        {
+            originalScale = transform.localScale;
+        }
+    }
 
     /// <summary>
     /// Triggers the shrink-and-recover breathing animation.
@@ -57,6 +97,12 @@ public class GridCellDot : MonoBehaviour
     public void TriggerBreathe()
     {
         if (!gameObject.activeInHierarchy) return;
+
+        // Safety check: if childDots have a different base scale, ensure originalScale is matched
+        if (!hasCustomOriginalScale && childDots != null && childDots.Length > 0 && childDots[0] != null)
+        {
+            CaptureOriginalScale();
+        }
 
         if (breatheCoroutine != null)
         {
@@ -76,7 +122,25 @@ public class GridCellDot : MonoBehaviour
             StopCoroutine(breatheCoroutine);
             breatheCoroutine = null;
         }
-        transform.localScale = originalScale;
+        ApplyScale(originalScale);
+    }
+
+    private void ApplyScale(Vector3 scale)
+    {
+        if (childDots != null && childDots.Length > 0)
+        {
+            for (int i = 0; i < childDots.Length; i++)
+            {
+                if (childDots[i] != null)
+                {
+                    childDots[i].localScale = scale;
+                }
+            }
+        }
+        else
+        {
+            transform.localScale = scale;
+        }
     }
 
     // ──────────────────────────────────────────────
@@ -86,7 +150,7 @@ public class GridCellDot : MonoBehaviour
     private IEnumerator BreatheRoutine()
     {
         Vector3 targetShrink = originalScale * shrinkScale;
-        Vector3 currentScale = transform.localScale;
+        Vector3 overshootScale = originalScale * overshoot;
 
         // 1. Quick shrink down as the block passes over
         float elapsed = 0f;
@@ -96,35 +160,37 @@ public class GridCellDot : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / shrinkDuration);
             // Ease-out quad for snappy compression
             float factor = 1f - (1f - t) * (1f - t);
-            transform.localScale = Vector3.Lerp(currentScale, targetShrink, factor);
+            Vector3 current = Vector3.Lerp(originalScale, targetShrink, factor);
+            ApplyScale(current);
             yield return null;
         }
 
         // 2. Spring back with subtle elastic overshoot
-        Vector3 overshootScale = originalScale * overshoot;
         elapsed = 0f;
         while (elapsed < recoverDuration)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / recoverDuration);
 
+            Vector3 current;
             if (t < 0.6f)
             {
                 // Rebound from shrink to overshoot
                 float subT = t / 0.6f;
-                transform.localScale = Vector3.Lerp(targetShrink, overshootScale, Mathf.SmoothStep(0f, 1f, subT));
+                current = Vector3.Lerp(targetShrink, overshootScale, Mathf.SmoothStep(0f, 1f, subT));
             }
             else
             {
                 // Settle from overshoot back to original rest scale
                 float subT = (t - 0.6f) / 0.4f;
-                transform.localScale = Vector3.Lerp(overshootScale, originalScale, Mathf.SmoothStep(0f, 1f, subT));
+                current = Vector3.Lerp(overshootScale, originalScale, Mathf.SmoothStep(0f, 1f, subT));
             }
 
+            ApplyScale(current);
             yield return null;
         }
 
-        transform.localScale = originalScale;
+        ApplyScale(originalScale);
         breatheCoroutine = null;
     }
 }

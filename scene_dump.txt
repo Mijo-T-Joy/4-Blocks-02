@@ -5,173 +5,173 @@
   [C] AudioListener
   [C] CameraScaler
   [C] SwipeDetector
-- Canvas (Pos: (540.00, 1169.00, 0.00))
+- Canvas (Pos: (600.00, 1320.00, 0.00))
   [C] RectTransform
   [C] Canvas
   [C] CanvasScaler
   [C] GraphicRaycaster
-  - HUD_Panel (Pos: (540.00, 1169.00, 0.00))
+  - HUD_Panel (Pos: (600.00, 1320.00, 0.00))
     [C] RectTransform
     [C] CanvasRenderer
     [C] Image
     [C] HUDController
-    - MovesText (Pos: (186.86, 2032.36, 0.00))
+    - MovesText (Pos: (201.25, 2294.88, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - LevelNameText (Pos: (893.14, 2032.36, 0.00))
+    - LevelNameText (Pos: (998.75, 2294.88, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - HUD_PauseButton (Pos: (71.84, 2240.58, 0.00))
+    - HUD_PauseButton (Pos: (81.13, 2530.00, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] Image
       [C] Button
-    - HUD_ActionBar (Pos: (540.00, 85.24, 0.00))
+    - HUD_ActionBar (Pos: (600.00, 96.25, 0.00))
       [C] RectTransform
       [C] HorizontalLayoutGroup
-      - UndoButton (Pos: (211.22, 85.24, 0.00))
+      - UndoButton (Pos: (228.75, 96.25, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - undo (Pos: (211.22, 85.24, 0.00))
+        - undo (Pos: (228.75, 96.25, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
-      - HintButton (Pos: (540.00, 152.21, 0.00))
+      - HintButton (Pos: (600.00, 171.88, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - undo (Pos: (540.00, 152.21, 0.00))
+        - undo (Pos: (600.00, 171.88, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
-      - RestartButton (Pos: (211.22, 85.24, 0.00))
+      - RestartButton (Pos: (228.75, 96.25, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - restart (Pos: (211.22, 85.24, 0.00))
+        - restart (Pos: (228.75, 96.25, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
-  - WinScreen_Panel (Pos: (540.00, 1169.00, 0.00))
+  - WinScreen_Panel (Pos: (600.00, 1320.00, 0.00))
     [C] RectTransform
     [C] CanvasRenderer
     [C] Image
     [C] WinScreenController
-    - TitleText (Pos: (540.00, 1656.08, 0.00))
+    - TitleText (Pos: (600.00, 1870.00, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - FinalMovesText (Pos: (540.00, 1843.61, 0.00))
+    - FinalMovesText (Pos: (600.00, 2081.75, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-    - ButtonGrid (Pos: (540.00, 1075.24, 0.00))
+    - ButtonGrid (Pos: (600.00, 1214.13, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] RawImage
       [C] GridLayoutGroup
-      - RestartButton (Pos: (657.56, 339.60, 0.00))
+      - RestartButton (Pos: (742.50, 383.46, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (657.56, 339.60, 0.00))
+        - Text (TMP) (Pos: (742.50, 383.46, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-      - NextButton (Pos: (657.56, 137.37, 0.00))
+      - NextButton (Pos: (742.50, 155.11, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (657.56, 137.37, 0.00))
+        - Text (TMP) (Pos: (742.50, 155.11, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-      - LevelSelect (Pos: (657.56, -64.86, 0.00))
+      - LevelSelect (Pos: (742.50, -73.24, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
         [C] Button
-        - Text (TMP) (Pos: (657.56, -64.86, 0.00))
+        - Text (TMP) (Pos: (742.50, -73.24, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] TextMeshProUGUI
-    - WinScreen_Stars (Pos: (540.00, 1412.54, 0.00))
+    - WinScreen_Stars (Pos: (600.00, 1595.00, 0.00))
       [C] RectTransform
       [C] HorizontalLayoutGroup
-      - Star_1 (Pos: (249.56, 1412.54, 0.00))
+      - Star_1 (Pos: (272.05, 1595.00, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
-      - Star_2 (Pos: (540.00, 1412.54, 0.00))
+      - Star_2 (Pos: (600.00, 1595.00, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
-      - Star_3 (Pos: (830.44, 1412.54, 0.00))
+      - Star_3 (Pos: (927.95, 1595.00, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] Image
-    - WinScreen_RatingText (Pos: (540.00, 1214.06, 0.00))
+    - WinScreen_RatingText (Pos: (600.00, 1370.88, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] TextMeshProUGUI
-  - PauseMenu_Panel (Pos: (540.00, 1169.00, 0.00))
+  - PauseMenu_Panel (Pos: (600.00, 1320.00, 0.00))
     [C] RectTransform
     [C] CanvasRenderer
     [C] Image
     [C] PauseMenuController
-    - ModalCard (Pos: (540.00, 1169.00, 0.00))
+    - ModalCard (Pos: (600.00, 1320.00, 0.00))
       [C] RectTransform
       [C] CanvasRenderer
       [C] Image
       [C] UIGradient
-      - Title (Pos: (540.00, 1570.84, 0.00))
+      - Title (Pos: (600.00, 1773.75, 0.00))
         [C] RectTransform
         [C] CanvasRenderer
         [C] TextMeshProUGUI
-      - Buttons (Pos: (540.00, 1120.29, 0.00))
+      - Buttons (Pos: (600.00, 1265.00, 0.00))
         [C] RectTransform
         [C] VerticalLayoutGroup
-        - ResumeBtn (Pos: (540.00, 1324.87, 0.00))
+        - ResumeBtn (Pos: (600.00, 1496.00, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
           [C] Button
-          - Text (Pos: (540.00, 1324.87, 0.00))
+          - Text (Pos: (600.00, 1496.00, 0.00))
             [C] RectTransform
             [C] CanvasRenderer
             [C] TextMeshProUGUI
-        - RestartBtn (Pos: (540.00, 1188.48, 0.00))
+        - RestartBtn (Pos: (600.00, 1342.00, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
           [C] Button
-          - Text (Pos: (540.00, 1188.48, 0.00))
+          - Text (Pos: (600.00, 1342.00, 0.00))
             [C] RectTransform
             [C] CanvasRenderer
             [C] TextMeshProUGUI
-        - LevelSelectBtn (Pos: (540.00, 1052.10, 0.00))
+        - LevelSelectBtn (Pos: (600.00, 1188.00, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
           [C] Button
-          - Text (Pos: (540.00, 1052.10, 0.00))
+          - Text (Pos: (600.00, 1188.00, 0.00))
             [C] RectTransform
             [C] CanvasRenderer
             [C] TextMeshProUGUI
-        - HomeBtn (Pos: (540.00, 915.72, 0.00))
+        - HomeBtn (Pos: (600.00, 1034.00, 0.00))
           [C] RectTransform
           [C] CanvasRenderer
           [C] Image
           [C] Button
-          - Text (Pos: (540.00, 915.72, 0.00))
+          - Text (Pos: (600.00, 1034.00, 0.00))
             [C] RectTransform
             [C] CanvasRenderer
             [C] TextMeshProUGUI
@@ -197,233 +197,1341 @@
     - GlassPlate (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
-    - GridCell_2_0 (Pos: (-0.50, -2.50, 0.00))
+    - AmbientCell_-3_-9 (Pos: (-5.00, -11.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (-5.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-9 (Pos: (-4.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-9 (Pos: (-3.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-9 (Pos: (-2.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-9 (Pos: (-1.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-9 (Pos: (0.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-9 (Pos: (1.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-9 (Pos: (2.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-9 (Pos: (3.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-9 (Pos: (4.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-9 (Pos: (5.00, -11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-8 (Pos: (-5.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-8 (Pos: (-4.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-8 (Pos: (-3.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-8 (Pos: (-2.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-8 (Pos: (-1.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-8 (Pos: (0.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-8 (Pos: (1.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-8 (Pos: (2.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-8 (Pos: (3.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-8 (Pos: (4.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-8 (Pos: (5.00, -10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-7 (Pos: (-5.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-7 (Pos: (-4.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-7 (Pos: (-3.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-7 (Pos: (-2.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-7 (Pos: (-1.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-7 (Pos: (0.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-7 (Pos: (1.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-7 (Pos: (2.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-7 (Pos: (3.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-7 (Pos: (4.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-7 (Pos: (5.00, -9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-6 (Pos: (-5.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-6 (Pos: (-4.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-6 (Pos: (-3.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-6 (Pos: (-2.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-6 (Pos: (-1.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-6 (Pos: (0.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-6 (Pos: (1.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-6 (Pos: (2.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-6 (Pos: (3.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-6 (Pos: (4.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-6 (Pos: (5.00, -8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-5 (Pos: (-5.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-5 (Pos: (-4.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-5 (Pos: (-3.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-5 (Pos: (-2.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-5 (Pos: (-1.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-5 (Pos: (0.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-5 (Pos: (1.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-5 (Pos: (2.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-5 (Pos: (3.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-5 (Pos: (4.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-5 (Pos: (5.00, -7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-4 (Pos: (-5.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-4 (Pos: (-4.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-4 (Pos: (-3.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-4 (Pos: (-2.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-4 (Pos: (-1.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-4 (Pos: (0.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-4 (Pos: (1.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-4 (Pos: (2.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-4 (Pos: (3.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-4 (Pos: (4.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-4 (Pos: (5.00, -6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-3 (Pos: (-5.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-3 (Pos: (-4.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-3 (Pos: (-3.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-3 (Pos: (-2.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-3 (Pos: (-1.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-3 (Pos: (0.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-3 (Pos: (1.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-3 (Pos: (2.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-3 (Pos: (3.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-3 (Pos: (4.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-3 (Pos: (5.00, -5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-2 (Pos: (-5.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-2 (Pos: (-4.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-2 (Pos: (-3.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-2 (Pos: (-2.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-2 (Pos: (-1.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-2 (Pos: (0.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-2 (Pos: (1.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-2 (Pos: (2.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-2 (Pos: (3.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-2 (Pos: (4.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-2 (Pos: (5.00, -4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_-1 (Pos: (-5.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_-1 (Pos: (-4.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_-1 (Pos: (-3.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_-1 (Pos: (-2.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_-1 (Pos: (-1.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_-1 (Pos: (0.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_-1 (Pos: (1.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_-1 (Pos: (2.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_-1 (Pos: (3.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_-1 (Pos: (4.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_-1 (Pos: (5.00, -3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_0 (Pos: (-5.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_0 (Pos: (-4.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_0 (Pos: (-3.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_0 (Pos: (-2.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_1_0 (Pos: (-1.00, -2.00, 0.00))
+      [C] Transform
       [C] GridCellDot
-    - GridCell_4_0 (Pos: (1.50, -2.50, 0.00))
+      - Dot_0 (Pos: (-1.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_2_0 (Pos: (0.00, -2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - TargetCellFrame_5_0 (Pos: (2.50, -2.50, 0.00))
+      - Dot_0 (Pos: (0.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_3_0 (Pos: (1.00, -2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - GridCell_0_1 (Pos: (-2.50, -1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_1_1 (Pos: (-1.50, -1.50, 0.00))
+      - Dot_0 (Pos: (1.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_4_0 (Pos: (2.00, -2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_2_1 (Pos: (-0.50, -1.50, 0.00))
+      - Dot_0 (Pos: (2.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_0 (Pos: (3.00, -2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (3.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_0 (Pos: (4.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_0 (Pos: (5.00, -2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_1 (Pos: (-5.00, -1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_1 (Pos: (-4.00, -1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_1 (Pos: (-3.00, -1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_1_1 (Pos: (-1.00, -1.00, 0.00))
+      [C] Transform
       [C] GridCellDot
-    - GridCell_3_1 (Pos: (0.50, -1.50, 0.00))
+      - Dot_0 (Pos: (-1.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_2_1 (Pos: (0.00, -1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_5_1 (Pos: (2.50, -1.50, 0.00))
+      - Dot_0 (Pos: (0.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_3_1 (Pos: (1.00, -1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_0_2 (Pos: (-2.50, -0.50, 0.00))
+      - Dot_0 (Pos: (1.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_4_1 (Pos: (2.00, -1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_1_2 (Pos: (-1.50, -0.50, 0.00))
+      - Dot_0 (Pos: (2.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_1 (Pos: (3.00, -1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (3.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_1 (Pos: (4.00, -1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_1 (Pos: (5.00, -1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, -1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_2 (Pos: (-5.00, 0.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_2 (Pos: (-4.00, 0.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_2 (Pos: (-3.00, 0.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_1_2 (Pos: (-1.00, 0.00, 0.00))
+      [C] Transform
       [C] GridCellDot
-    - GridCell_2_2 (Pos: (-0.50, -0.50, 0.00))
+      - Dot_0 (Pos: (-1.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_2_2 (Pos: (0.00, 0.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_3_2 (Pos: (0.50, -0.50, 0.00))
+      - Dot_0 (Pos: (0.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_3_2 (Pos: (1.00, 0.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - TargetCellFrame_5_2 (Pos: (2.50, -0.50, 0.00))
+      - Dot_0 (Pos: (1.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_4_2 (Pos: (2.00, 0.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - GridCell_0_3 (Pos: (-2.50, 0.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_1_3 (Pos: (-1.50, 0.50, 0.00))
+      - Dot_0 (Pos: (2.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_2 (Pos: (3.00, 0.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (3.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_2 (Pos: (4.00, 0.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_2 (Pos: (5.00, 0.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 0.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_3 (Pos: (-5.00, 1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_3 (Pos: (-4.00, 1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_3 (Pos: (-3.00, 1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_1_3 (Pos: (-1.00, 1.00, 0.00))
+      [C] Transform
       [C] GridCellDot
-    - GridCell_2_3 (Pos: (-0.50, 0.50, 0.00))
+      - Dot_0 (Pos: (-1.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_2_3 (Pos: (0.00, 1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_4_3 (Pos: (1.50, 0.50, 0.00))
+      - Dot_0 (Pos: (0.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_3_3 (Pos: (1.00, 1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - TargetCellFrame_5_3 (Pos: (2.50, 0.50, 0.00))
+      - Dot_0 (Pos: (1.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_4_3 (Pos: (2.00, 1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - GridCell_0_4 (Pos: (-2.50, 1.50, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_1_4 (Pos: (-1.50, 1.50, 0.00))
+      - Dot_0 (Pos: (2.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_3 (Pos: (3.00, 1.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (3.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_3 (Pos: (4.00, 1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_3 (Pos: (5.00, 1.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 1.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_4 (Pos: (-5.00, 2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_4 (Pos: (-4.00, 2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_4 (Pos: (-3.00, 2.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_1_4 (Pos: (-1.00, 2.00, 0.00))
+      [C] Transform
       [C] GridCellDot
-    - GridCell_2_4 (Pos: (-0.50, 1.50, 0.00))
+      - Dot_0 (Pos: (-1.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_2_4 (Pos: (0.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_3_4 (Pos: (0.50, 1.50, 0.00))
+      - Dot_0 (Pos: (0.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_3_4 (Pos: (1.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_4_4 (Pos: (1.50, 1.50, 0.00))
+      - Dot_0 (Pos: (1.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - GridCell_4_4 (Pos: (2.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
       [C] GridCellDot
-    - GridCell_2_5 (Pos: (-0.50, 2.50, 0.00))
+      - Dot_0 (Pos: (2.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_4 (Pos: (3.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-      [C] GridCellDot
-    - GridCell_3_5 (Pos: (0.50, 2.50, 0.00))
+      - Dot_0 (Pos: (3.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_4 (Pos: (4.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-      [C] GridCellDot
-    - GridCell_4_5 (Pos: (1.50, 2.50, 0.00))
+      - Dot_0 (Pos: (4.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_4 (Pos: (5.00, 2.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-      [C] GridCellDot
-    - TargetCellFrame_5_5 (Pos: (2.50, 2.50, 0.00))
+      - Dot_0 (Pos: (5.00, 2.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_5 (Pos: (-5.00, 3.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - WallCross_4_1 (Pos: (1.50, -1.50, 0.00))
+      - Dot_0 (Pos: (-5.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_5 (Pos: (-4.00, 3.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - WallCross_3_3 (Pos: (0.50, 0.50, 0.00))
+      - Dot_0 (Pos: (-4.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_5 (Pos: (-3.00, 3.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
-    - WallCross_4_2 (Pos: (1.50, -0.50, 0.00))
+      - Dot_0 (Pos: (-3.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_5 (Pos: (-2.00, 3.00, 0.00))
       [C] Transform
-      [C] SpriteRenderer
+      - Dot_0 (Pos: (-2.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_5 (Pos: (-1.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_5 (Pos: (0.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_5 (Pos: (1.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_5 (Pos: (2.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_5 (Pos: (3.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_5 (Pos: (4.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_5 (Pos: (5.00, 3.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 3.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_6 (Pos: (-5.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_6 (Pos: (-4.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_6 (Pos: (-3.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_6 (Pos: (-2.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_6 (Pos: (-1.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_6 (Pos: (0.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_6 (Pos: (1.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_6 (Pos: (2.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_6 (Pos: (3.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_6 (Pos: (4.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_6 (Pos: (5.00, 4.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 4.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_7 (Pos: (-5.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_7 (Pos: (-4.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_7 (Pos: (-3.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_7 (Pos: (-2.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_7 (Pos: (-1.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_7 (Pos: (0.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_7 (Pos: (1.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_7 (Pos: (2.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_7 (Pos: (3.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_7 (Pos: (4.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_7 (Pos: (5.00, 5.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 5.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_8 (Pos: (-5.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_8 (Pos: (-4.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_8 (Pos: (-3.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_8 (Pos: (-2.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_8 (Pos: (-1.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_8 (Pos: (0.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_8 (Pos: (1.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_8 (Pos: (2.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_8 (Pos: (3.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_8 (Pos: (4.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_8 (Pos: (5.00, 6.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 6.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_9 (Pos: (-5.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_9 (Pos: (-4.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_9 (Pos: (-3.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_9 (Pos: (-2.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_9 (Pos: (-1.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_9 (Pos: (0.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_9 (Pos: (1.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_9 (Pos: (2.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_9 (Pos: (3.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_9 (Pos: (4.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_9 (Pos: (5.00, 7.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 7.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_10 (Pos: (-5.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_10 (Pos: (-4.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_10 (Pos: (-3.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_10 (Pos: (-2.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_10 (Pos: (-1.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_10 (Pos: (0.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_10 (Pos: (1.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_10 (Pos: (2.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_10 (Pos: (3.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_10 (Pos: (4.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_10 (Pos: (5.00, 8.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 8.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_11 (Pos: (-5.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_11 (Pos: (-4.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_11 (Pos: (-3.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_11 (Pos: (-2.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_11 (Pos: (-1.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_11 (Pos: (0.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_11 (Pos: (1.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_11 (Pos: (2.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_11 (Pos: (3.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_11 (Pos: (4.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_11 (Pos: (5.00, 9.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 9.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_12 (Pos: (-5.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_12 (Pos: (-4.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_12 (Pos: (-3.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_12 (Pos: (-2.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_12 (Pos: (-1.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_12 (Pos: (0.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_12 (Pos: (1.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_12 (Pos: (2.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_12 (Pos: (3.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_12 (Pos: (4.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_12 (Pos: (5.00, 10.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 10.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-3_13 (Pos: (-5.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-5.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-2_13 (Pos: (-4.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-4.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_-1_13 (Pos: (-3.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-3.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_0_13 (Pos: (-2.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-2.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_1_13 (Pos: (-1.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (-1.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_2_13 (Pos: (0.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (0.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_3_13 (Pos: (1.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (1.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_4_13 (Pos: (2.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (2.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_5_13 (Pos: (3.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (3.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_6_13 (Pos: (4.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (4.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
+    - AmbientCell_7_13 (Pos: (5.00, 11.00, 0.00))
+      [C] Transform
+      - Dot_0 (Pos: (5.00, 11.00, 0.00))
+        [C] Transform
+        [C] SpriteRenderer
     - PlayableAreaBorder (Pos: (0.00, 0.00, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_0_0 (Pos: (-2.50, -2.50, 0.00))
+  - Wall_0_0 (Pos: (-2.00, -2.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] BoxCollider2D
-    - Shadow (Pos: (-2.42, -2.59, 0.00))
+    - Shadow (Pos: (-1.92, -2.09, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Wall_1_5 (Pos: (-1.50, 2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (-1.42, 2.41, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_0_5 (Pos: (-2.50, 2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (-2.42, 2.41, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_5_4 (Pos: (2.50, 1.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (2.58, 1.41, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_1_0 (Pos: (-1.50, -2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (-1.42, -2.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_3_0 (Pos: (0.50, -2.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (0.58, -2.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_4_1 (Pos: (1.50, -1.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (1.58, -1.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_3_3 (Pos: (0.50, 0.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (0.58, 0.41, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Wall_4_2 (Pos: (1.50, -0.50, 0.00))
-    [C] Transform
-    [C] SpriteRenderer
-    [C] BoxCollider2D
-    - Shadow (Pos: (1.58, -0.59, 0.00))
-      [C] Transform
-      [C] SpriteRenderer
-  - Block_01 (Pos: (-1.50, -0.50, 0.00))
+  - Block_01 (Pos: (-1.00, -1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-1.42, -0.59, 0.00))
+    - Shadow (Pos: (-0.92, -1.09, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_02 (Pos: (-0.50, -0.50, 0.00))
+  - Block_02 (Pos: (-1.00, 1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-0.42, -0.59, 0.00))
+    - Shadow (Pos: (-0.92, 0.91, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_03 (Pos: (-1.50, 0.50, 0.00))
+  - Block_03 (Pos: (1.00, -1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-1.42, 0.41, 0.00))
+    - Shadow (Pos: (1.08, -1.09, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Block_04 (Pos: (-0.50, 0.50, 0.00))
+  - Block_04 (Pos: (1.00, 1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
     [C] Rigidbody2D
     [C] BoxCollider2D
     [C] Block
-    - Shadow (Pos: (-0.42, 0.41, 0.00))
+    - Shadow (Pos: (1.08, 0.91, 0.00))
       [C] Transform
       [C] SpriteRenderer
-  - Target_01 (Pos: (2.50, 0.50, 0.00))
+  - Target_01 (Pos: (-2.00, -1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_02 (Pos: (2.50, -2.50, 0.00))
+    - TargetInnerFill (Pos: (-2.00, -1.00, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Target_02 (Pos: (-2.00, 0.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_03 (Pos: (2.50, -0.50, 0.00))
+    - TargetInnerFill (Pos: (-2.00, 0.00, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Target_03 (Pos: (-2.00, 1.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
-  - Target_04 (Pos: (2.50, 2.50, 0.00))
+    - TargetInnerFill (Pos: (-2.00, 1.00, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
+  - Target_04 (Pos: (-2.00, 2.00, 0.00))
     [C] Transform
     [C] SpriteRenderer
+    - TargetInnerFill (Pos: (-2.00, 2.00, 0.00))
+      [C] Transform
+      [C] SpriteRenderer
 - BGCanvas (Pos: (0.00, 0.00, 90.00))
   [C] RectTransform
   [C] Canvas
