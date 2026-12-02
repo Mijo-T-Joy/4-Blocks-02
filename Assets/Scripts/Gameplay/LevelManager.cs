@@ -34,7 +34,11 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Prefab for a target indicator")]
     public GameObject targetPrefab;
 
-    [Header("Block Colors (Matches v1 Architecture)")]
+    [Header("Block Colors — Standard Mode (Single Color)")]
+    [Tooltip("Single color used for all 4 blocks in Standard tab levels (when no color matching is required)")]
+    public Color standardBlockColor = new Color(0.18f, 0.62f, 0.56f, 1f);
+
+    [Header("Block Colors — Expert Mode (4-Color Match)")]
     public Color block1Color = new Color(0.09f, 0.80f, 0.34f, 1f); // Emerald Green
     public Color block2Color = new Color(0.90f, 0.12f, 0.26f, 1f); // Crimson Red
     public Color block3Color = new Color(0.11f, 0.45f, 0.95f, 1f); // Royal Blue
@@ -82,6 +86,21 @@ public class LevelManager : MonoBehaviour
     [Tooltip("Soft inner fill opacity inside destination outline blocks")]
     [Range(0f, 0.50f)]
     public float targetInnerFillAlpha = 0.05f;
+
+    [Header("Playable Area Cell Blocks")]
+    [Tooltip("Show a rounded background tile on every playable grid cell")]
+    public bool showPlayableCellTiles = true;
+
+    [Tooltip("Background color for every playable area cell tile (default: warm grey matching reference)")]
+    public Color playableCellColor = new Color(0.78f, 0.77f, 0.75f, 1f);
+
+    [Tooltip("Size of each playable cell tile inside a 1x1 grid cell")]
+    [Range(0.30f, 0.98f)]
+    public float playableCellSize = 0.90f;
+
+    [Tooltip("Corner radius of each playable cell tile in grid units")]
+    [Range(0f, 0.48f)]
+    public float playableCellCornerRadius = 0.16f;
 
     [Header("Board & Obstacle Visibility (Toggle in Inspector)")]
     [Tooltip("Show or hide the frosted glass plate slab")]
@@ -241,12 +260,16 @@ public class LevelManager : MonoBehaviour
     private Texture2D runtimeTargetOutlineTexture;
     private Sprite runtimeTargetFillSprite;
     private Texture2D runtimeTargetFillTexture;
+    private Sprite runtimePlayableCellSprite;
+    private Texture2D runtimePlayableCellTexture;
     private float cachedBlockSize = -1f;
     private float cachedBlockCornerRadius = -1f;
     private float cachedBlockBevelStrength = -1f;
     private float cachedTargetSize = -1f;
     private float cachedTargetCornerRadius = -1f;
     private float cachedTargetOutlineThickness = -1f;
+    private float cachedPlayableCellSize = -1f;
+    private float cachedPlayableCellCornerRadius = -1f;
     private bool flatSpritesDirty;
 
     // ──────────────────────────────────────────────
@@ -512,12 +535,19 @@ public class LevelManager : MonoBehaviour
         DestroyRuntimeAsset(runtimeTargetFillTexture);
         runtimeTargetFillTexture = null;
 
+        DestroyRuntimeAsset(runtimePlayableCellSprite);
+        runtimePlayableCellSprite = null;
+        DestroyRuntimeAsset(runtimePlayableCellTexture);
+        runtimePlayableCellTexture = null;
+
         cachedBlockSize = -1f;
         cachedBlockCornerRadius = -1f;
         cachedBlockBevelStrength = -1f;
         cachedTargetSize = -1f;
         cachedTargetCornerRadius = -1f;
         cachedTargetOutlineThickness = -1f;
+        cachedPlayableCellSize = -1f;
+        cachedPlayableCellCornerRadius = -1f;
     }
 
     private void CleanAllOrphanedObjects()
@@ -568,7 +598,7 @@ public class LevelManager : MonoBehaviour
             {
                 if (go == null || go == gameObject) continue;
                 string n = go.name;
-                if (n == "PuzzleBoard" || n.StartsWith("Target_") || n.StartsWith("TargetCellFrame_") || n.StartsWith("Block_") || n.StartsWith("Wall_") || n.StartsWith("WallCross_") || n.StartsWith("GridCell_") || n.StartsWith("AmbientDot_") || n.StartsWith("AmbientCell_"))
+                if (n == "PuzzleBoard" || n.StartsWith("Target_") || n.StartsWith("TargetCellFrame_") || n.StartsWith("Block_") || n.StartsWith("Wall_") || n.StartsWith("WallCross_") || n.StartsWith("GridCell_") || n.StartsWith("PlayableCell_") || n.StartsWith("AmbientDot_") || n.StartsWith("AmbientCell_"))
                 {
                     SafeDestroy(go);
                 }
@@ -675,8 +705,9 @@ public class LevelManager : MonoBehaviour
 
         gridDots = new GridCellDot[level.gridWidth, level.gridHeight];
         HashSet<Vector2Int> outlineWalls = GetOutlineWallPositions(level);
+        EnsureFlatStyleSprites();
 
-        if (cellDotSprite != null || targetFrameSprite != null)
+        if (cellDotSprite != null || targetFrameSprite != null || showPlayableCellTiles)
         {
             int minX = 0;
             int maxX = level.gridWidth - 1;
@@ -755,6 +786,20 @@ public class LevelManager : MonoBehaviour
                                 SpawnAmbientDots(cellPos, boardObj.transform, boardCenter, maxVignetteDist, subOffsets, cellDotSprite, x, y);
                             }
                             continue;
+                        }
+
+                        if (runtimePlayableCellSprite != null)
+                        {
+                            GameObject cellTileObj = new GameObject($"PlayableCell_{x}_{y}");
+                            cellTileObj.transform.SetParent(boardObj.transform, false);
+                            cellTileObj.transform.position = cellPos;
+                            cellTileObj.transform.localScale = Vector3.one;
+
+                            SpriteRenderer cellTileSr = cellTileObj.AddComponent<SpriteRenderer>();
+                            cellTileSr.sprite = runtimePlayableCellSprite;
+                            cellTileSr.color = playableCellColor;
+                            cellTileSr.sortingOrder = -8;
+                            cellTileObj.SetActive(showPlayableCellTiles);
                         }
 
                         bool isTarget = level.blockTargetPositions != null && System.Array.Exists(level.blockTargetPositions, p => p == pos);
@@ -1587,19 +1632,25 @@ public class LevelManager : MonoBehaviour
         float fillSize = Mathf.Max(0.10f, tSize - outlineThick);
         float fillRadius = Mathf.Max(0f, tCornerR - outlineThick * 0.5f);
 
+        float cellSize = Mathf.Clamp(playableCellSize, 0.25f, 0.98f);
+        float cellCornerR = Mathf.Clamp(playableCellCornerRadius, 0f, cellSize * 0.495f);
+
         bool paramsMatch =
             Mathf.Approximately(cachedBlockSize, size) &&
             Mathf.Approximately(cachedBlockCornerRadius, cornerR) &&
             Mathf.Approximately(cachedBlockBevelStrength, blockBevelStrength) &&
             Mathf.Approximately(cachedTargetSize, tSize) &&
             Mathf.Approximately(cachedTargetCornerRadius, tCornerR) &&
-            Mathf.Approximately(cachedTargetOutlineThickness, outlineThick);
+            Mathf.Approximately(cachedTargetOutlineThickness, outlineThick) &&
+            Mathf.Approximately(cachedPlayableCellSize, cellSize) &&
+            Mathf.Approximately(cachedPlayableCellCornerRadius, cellCornerR);
 
         if (!forceRebuild &&
             paramsMatch &&
             runtimeBlockBodySprite != null &&
             runtimeTargetOutlineSprite != null &&
-            runtimeTargetFillSprite != null)
+            runtimeTargetFillSprite != null &&
+            runtimePlayableCellSprite != null)
         {
             return;
         }
@@ -1609,6 +1660,7 @@ public class LevelManager : MonoBehaviour
         runtimeBlockBodySprite = CreateRoundedShapeSprite(size, cornerR, 0f, blockBevelStrength, out runtimeBlockBodyTexture);
         runtimeTargetOutlineSprite = CreateRoundedShapeSprite(tSize, tCornerR, outlineThick, 0f, out runtimeTargetOutlineTexture);
         runtimeTargetFillSprite = CreateRoundedShapeSprite(fillSize, fillRadius, 0f, 0f, out runtimeTargetFillTexture);
+        runtimePlayableCellSprite = CreateRoundedShapeSprite(cellSize, cellCornerR, 0f, 0f, out runtimePlayableCellTexture);
 
         cachedBlockSize = size;
         cachedBlockCornerRadius = cornerR;
@@ -1616,6 +1668,8 @@ public class LevelManager : MonoBehaviour
         cachedTargetSize = tSize;
         cachedTargetCornerRadius = tCornerR;
         cachedTargetOutlineThickness = outlineThick;
+        cachedPlayableCellSize = cellSize;
+        cachedPlayableCellCornerRadius = cellCornerR;
     }
 
     /// <summary>
@@ -1714,6 +1768,25 @@ public class LevelManager : MonoBehaviour
     {
         EnsureFlatStyleSprites(rebuildSprites);
 
+        foreach (GameObject elem in spawnedBoardElements)
+        {
+            if (elem == null) continue;
+            for (int i = 0; i < elem.transform.childCount; i++)
+            {
+                Transform child = elem.transform.GetChild(i);
+                if (child.name.StartsWith("PlayableCell_"))
+                {
+                    child.gameObject.SetActive(showPlayableCellTiles);
+                    SpriteRenderer cellSr = child.GetComponent<SpriteRenderer>();
+                    if (cellSr != null)
+                    {
+                        cellSr.sprite = runtimePlayableCellSprite;
+                        cellSr.color = playableCellColor;
+                    }
+                }
+            }
+        }
+
         if (spawnedBlocks != null)
         {
             for (int i = 0; i < spawnedBlocks.Length; i++)
@@ -1742,8 +1815,11 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     private void ApplyBlockVisuals(GameObject blockObj, int blockIndex)
     {
-        Color[] colors = { block1Color, block2Color, block3Color, block4Color };
-        Color blockColor = colors[Mathf.Clamp(blockIndex, 0, colors.Length - 1)];
+        bool isExpertMode = CurrentLevelData != null && CurrentLevelData.requireExactTargetMatch;
+        Color[] expertColors = { block1Color, block2Color, block3Color, block4Color };
+        Color blockColor = isExpertMode
+            ? expertColors[Mathf.Clamp(blockIndex, 0, expertColors.Length - 1)]
+            : standardBlockColor;
 
         EnsureFlatStyleSprites();
 

@@ -29,9 +29,53 @@ public class HUDController : MonoBehaviour
     [Tooltip("Button with light bulb icon that shows when player needs assistance")]
     public UnityEngine.UI.Button hintButton;
 
+    [Header("Pause UI")]
+    [Tooltip("Optional Pause button (auto-finds 'HUD_PauseButton' or 'BackButton' if unassigned)")]
+    public UnityEngine.UI.Button pauseButton;
+
     private void Awake()
     {
         EnsureHintButtonUI();
+        EnsurePauseButtonUI();
+    }
+
+    /// <summary>
+    /// Ensures the HUD pause/back button is found, interactable, has a valid targetGraphic,
+    /// and is wired to OnPauseClicked() even if Inspector OnClick entries were overwritten.
+    /// </summary>
+    public void EnsurePauseButtonUI()
+    {
+        if (pauseButton == null)
+        {
+            Transform found = transform.Find("HUD_PauseButton");
+            if (found == null) found = transform.Find("BackButton");
+            if (found != null)
+            {
+                pauseButton = found.GetComponent<UnityEngine.UI.Button>();
+            }
+        }
+
+        if (pauseButton == null)
+        {
+            var pauseObj = GameObject.Find("HUD_PauseButton");
+            if (pauseObj != null) pauseButton = pauseObj.GetComponent<UnityEngine.UI.Button>();
+        }
+
+        if (pauseButton == null) return;
+
+        pauseButton.interactable = true;
+        var pauseImg = pauseButton.GetComponent<UnityEngine.UI.Image>();
+        if (pauseImg != null)
+        {
+            pauseImg.raycastTarget = true;
+            if (pauseButton.targetGraphic == null)
+            {
+                pauseButton.targetGraphic = pauseImg;
+            }
+        }
+
+        pauseButton.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
+        pauseButton.onClick.AddListener(OnPauseClicked);
     }
 
     /// <summary>

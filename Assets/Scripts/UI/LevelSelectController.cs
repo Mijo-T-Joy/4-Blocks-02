@@ -37,6 +37,9 @@ public class LevelSelectController : MonoBehaviour
     [Tooltip("Optional text element to display total stars collected (e.g., 'Stars: 15 / 81')")]
     public TextMeshProUGUI totalStarsText;
 
+    [Tooltip("Optional Back button returning to Home (auto-found by name 'BackButton' if unassigned)")]
+    public Button backButton;
+
     [Header("Mode Tabs")]
     [Tooltip("Button for Tab 1 (no target color match levels)")]
     public Button tabButton1;
@@ -136,8 +139,58 @@ public class LevelSelectController : MonoBehaviour
         }
         EnsureScrollViewSetup();
         EnsureTabsSetup();
+        EnsureBackButtonSetup();
         UpdateTabVisuals();
         BuildLevelButtons();
+    }
+
+    /// <summary>
+    /// Ensures the BackButton is found, interactable, has a valid targetGraphic,
+    /// and is wired to OnBackClicked() even if Inspector OnClick entries were overwritten.
+    /// </summary>
+    private void EnsureBackButtonSetup()
+    {
+        if (backButton == null)
+        {
+            Canvas canvas = GetCanvas();
+            if (canvas != null)
+            {
+                Transform direct = canvas.transform.Find("BackButton");
+                if (direct != null)
+                {
+                    backButton = direct.GetComponent<Button>();
+                }
+                else
+                {
+                    Button[] allButtons = canvas.GetComponentsInChildren<Button>(true);
+                    for (int i = 0; i < allButtons.Length; i++)
+                    {
+                        if (allButtons[i] != null && allButtons[i].gameObject.name == "BackButton")
+                        {
+                            backButton = allButtons[i];
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (backButton == null) return;
+
+        backButton.interactable = true;
+        Image backImg = backButton.GetComponent<Image>();
+        if (backImg != null)
+        {
+            backImg.raycastTarget = true;
+            if (backButton.targetGraphic == null)
+            {
+                backButton.targetGraphic = backImg;
+            }
+        }
+
+        // Reset onClick so stale/cross-scene pasted listeners never break or double-fire
+        backButton.onClick = new Button.ButtonClickedEvent();
+        backButton.onClick.AddListener(OnBackClicked);
     }
 
     /// <summary>
@@ -471,7 +524,10 @@ public class LevelSelectController : MonoBehaviour
         {
             tab1Text.text = tab1Title;
             tab1Text.color = isTab1 ? activeTabTextColor : inactiveTabTextColor;
-            tab1Text.fontStyle = isTab1 ? FontStyles.Bold : FontStyles.Normal;
+            if (GlobalFontApplier.IsOverridingFontStyle())
+                GlobalFontApplier.ApplyToText(tab1Text);
+            else
+                tab1Text.fontStyle = isTab1 ? FontStyles.Bold : FontStyles.Normal;
         }
 
         if (tabButton2 != null)
@@ -484,7 +540,10 @@ public class LevelSelectController : MonoBehaviour
         {
             tab2Text.text = tab2Title;
             tab2Text.color = !isTab1 ? activeTabTextColor : inactiveTabTextColor;
-            tab2Text.fontStyle = !isTab1 ? FontStyles.Bold : FontStyles.Normal;
+            if (GlobalFontApplier.IsOverridingFontStyle())
+                GlobalFontApplier.ApplyToText(tab2Text);
+            else
+                tab2Text.fontStyle = !isTab1 ? FontStyles.Bold : FontStyles.Normal;
         }
     }
 
@@ -580,6 +639,7 @@ public class LevelSelectController : MonoBehaviour
             // Instantiate button
             GameObject buttonObj = Instantiate(levelButtonPrefab, buttonParent);
             buttonObj.name = $"LevelBtn_{levelIndex + 1}";
+            GlobalFontApplier.ApplyToGameObject(buttonObj);
 
             Button button = buttonObj.GetComponent<Button>();
             TextMeshProUGUI label = buttonObj.GetComponentInChildren<TextMeshProUGUI>();

@@ -135,6 +135,17 @@ public class OptionsController : MonoBehaviour
         // 5. Wire up Back button
         if (backButton != null)
         {
+            backButton.interactable = true;
+            Image backImg = backButton.GetComponent<Image>();
+            if (backImg != null)
+            {
+                backImg.raycastTarget = true;
+                if (backButton.targetGraphic == null)
+                {
+                    backButton.targetGraphic = backImg;
+                }
+            }
+
             backButton.onClick = new Button.ButtonClickedEvent();
             backButton.onClick.AddListener(CloseOptions);
         }
